@@ -21,7 +21,9 @@
 
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{0.55em}
+\setlength{\emergencystretch}{1.8em}
 \captionsetup{font=small, labelfont=bf, skip=6pt}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
 
 \lstdefinestyle{code}{
   basicstyle=\ttfamily\footnotesize,
@@ -125,7 +127,7 @@ tabela~\ref{tab:operacje}.
 
 \begin{table}[htbp]
 \centering\small
-\begin{tabular}{@{}p{3.9cm}p{11.1cm}@{}}
+\begin{tabular}{@{}L{3.9cm}L{11.1cm}@{}}
 \toprule
 \textbf{Obszar funkcjonalny} & \textbf{Zrealizowane operacje}\\
 \midrule
@@ -164,7 +166,7 @@ tabela~\ref{tab:walidacja}.
 
 \begin{table}[htbp]
 \centering\small
-\begin{tabular}{@{}p{4.3cm}p{10.7cm}@{}}
+\begin{tabular}{@{}L{4.3cm}L{10.7cm}@{}}
 \toprule
 \textbf{Pole / encja} & \textbf{Egzekwowana reguła walidacji}\\
 \midrule
@@ -194,7 +196,7 @@ oraz prostotę wdrożenia w jednym procesie serwerowym (tabela~\ref{tab:tech}).
 
 \begin{table}[htbp]
 \centering\small
-\begin{tabular}{@{}p{3.6cm}p{11.4cm}@{}}
+\begin{tabular}{@{}L{3.6cm}L{11.4cm}@{}}
 \toprule
 \textbf{Technologia} & \textbf{Rola w architekturze i uzasadnienie wyboru}\\
 \midrule
@@ -222,50 +224,51 @@ serwisowej (\texttt{app/services/}). Dzięki temu reguły biznesowe, weryfikacja
 rekordu oraz obsługa transakcji są zdefiniowane w jednym miejscu i działają identycznie
 niezależnie od kanału wywołania.
 
-\begin{figure}[htbp]
+\begin{figure}[H]
 \centering
+\resizebox{0.96\textwidth}{!}{%
 \begin{tikzpicture}[
   box/.style={
     draw=black!75, line width=0.6pt, rounded corners=3pt,
-    minimum height=10mm, align=center, font=\small, fill=blue!5
+    minimum height=10.5mm, align=center, font=\small, fill=blue!5, inner xsep=6pt
   },
   arr/.style={-{Latex[length=2.4mm,width=1.8mm]}, line width=0.7pt, black!75},
   lbl/.style={font=\scriptsize, text=black!75}
 ]
   % Poziom klienta
-  \node[box, fill=gray!10, minimum width=9.6cm] (client) at (0, 0)
+  \node[box, fill=gray!10, minimum width=11.6cm] (client) at (0, 0)
     {Przeglądarka internetowa / klient HTTP (\texttt{curl}, Swagger UI)};
 
   % Warstwa wejściowa
-  \node[box, minimum width=4.4cm] (ui)  at (-2.6, -1.8) {Warstwa prezentacji\\(NiceGUI -- formularze i tabele)};
-  \node[box, minimum width=4.4cm] (api) at ( 2.6, -1.8) {Warstwa REST API\\(FastAPI -- endpointy JSON)};
+  \node[box, minimum width=5.3cm] (ui)  at (-3.15, -1.85) {Warstwa prezentacji\\(NiceGUI -- formularze i tabele)};
+  \node[box, minimum width=5.3cm] (api) at ( 3.15, -1.85) {Warstwa REST API\\(FastAPI -- endpointy JSON)};
 
   % Warstwa serwisowa
-  \node[box, minimum width=9.6cm, fill=blue!9] (srv) at (0, -3.6)
+  \node[box, minimum width=11.6cm, fill=blue!9] (srv) at (0, -3.7)
     {Warstwa serwisowa (\texttt{services}: uwierzytelnianie, uprawnienia, operacje CRUD)};
 
   % Walidacja i ORM
-  \node[box, minimum width=4.4cm, fill=orange!8] (sch) at (-2.6, -5.4)
+  \node[box, minimum width=5.3cm, fill=orange!8] (sch) at (-3.15, -5.55)
     {Schematy walidacji\\(Pydantic v2)};
-  \node[box, minimum width=4.4cm, fill=orange!8] (orm) at ( 2.6, -5.4)
+  \node[box, minimum width=5.3cm, fill=orange!8] (orm) at ( 3.15, -5.55)
     {Warstwa mapowania ORM\\(SQLAlchemy 2.0 + sesje)};
 
   % Baza danych i migracje
-  \node[box, minimum width=9.6cm, fill=green!10] (db) at (0, -7.3)
-    {Relacyjna baza danych MySQL 8.0 (silnik InnoDB, klucze obce, więzy \texttt{CHECK})};
-  \node[box, minimum width=3.2cm, fill=purple!7] (alm) at (6.9, -7.3)
+  \node[box, minimum width=7.6cm, fill=green!10] (db) at (-2.0, -7.55)
+    {Relacyjna baza danych MySQL 8.0\\(silnik InnoDB, klucze obce, więzy \texttt{CHECK})};
+  \node[box, minimum width=3.1cm, fill=purple!7] (alm) at (4.25, -7.55)
     {Alembic\\(migracje DDL)};
 
   % Strzałki pionowe bez przecięć
-  \draw[arr] (client.south -| ui.north)  -- node[lbl, left]  {WebSocket / HTTP} (ui.north);
-  \draw[arr] (client.south -| api.north) -- node[lbl, right] {HTTP + JSON}      (api.north);
+  \draw[arr] (client.south -| ui.north)  -- node[lbl, left=2pt]  {WebSocket / HTTP} (ui.north);
+  \draw[arr] (client.south -| api.north) -- node[lbl, right=2pt] {HTTP + JSON}      (api.north);
   \draw[arr] (ui.south)  -- (srv.north -| ui.south);
   \draw[arr] (api.south) -- (srv.north -| api.south);
-  \draw[arr] (srv.south -| sch.north) -- node[lbl, left]  {walidacja DTO} (sch.north);
-  \draw[arr] (srv.south -| orm.north) -- node[lbl, right] {operacje na encjach} (orm.north);
-  \draw[arr] (orm.south) -- node[lbl, right] {SQL (PyMySQL)} (db.north -| orm.south);
-  \draw[arr] (alm.west) -- node[lbl, above] {DDL} (db.east);
-\end{tikzpicture}
+  \draw[arr] (srv.south -| sch.north) -- node[lbl, left=2pt]  {walidacja DTO} (sch.north);
+  \draw[arr] (srv.south -| orm.north) -- node[lbl, right=2pt] {operacje na encjach} (orm.north);
+  \draw[arr] ([xshift=-15mm]orm.south) -- node[lbl, right=2pt] {SQL (PyMySQL)} ([xshift=-15mm]orm.south |- db.north);
+  \draw[arr] (alm.west) -- node[lbl, above=1pt] {DDL} (db.east);
+\end{tikzpicture}}
 \caption{Architektura warstwowa aplikacji oraz kierunek przepływu wywołań.}
 \label{fig:arch}
 \end{figure}
@@ -276,17 +279,17 @@ Kod źródłowy podzielono na pakiety odpowiadające poszczególnym warstwom arc
 
 \begin{lstlisting}
 app/
-  main.py              - punkt wejścia łączący instancję FastAPI oraz NiceGUI
-  db.py                - konfiguracja silnika SQLAlchemy, fabryka sesji SessionLocal
-  constants.py         - stałe domenowe (nazwy typów treningu, wzorzec tempa)
-  models/              - klasy encji ORM (user.py, training.py, exercise.py)
-  schemas/             - modele walidacyjne Pydantic (user.py, training.py, exercise.py)
-  services/            - logika biznesowa (auth.py, trainings.py, exercises.py, serializers.py)
-  api/                 - routery FastAPI i zależności (deps.py, auth.py, trainings.py, exercises.py)
-  ui/                  - widoki NiceGUI (common.py, login.py, history.py, training_form.py, exercises.py)
+  main.py        - punkt wejścia łączący instancję FastAPI oraz NiceGUI
+  db.py          - konfiguracja silnika SQLAlchemy, fabryka SessionLocal
+  constants.py   - stałe domenowe (nazwy typów treningu, wzorzec tempa)
+  models/        - klasy encji ORM (user.py, training.py, exercise.py)
+  schemas/       - modele Pydantic (user.py, training.py, exercise.py)
+  services/      - logika CRUD (auth.py, trainings.py, exercises.py, serializers.py)
+  api/           - routery REST (deps.py, auth.py, trainings.py, exercises.py)
+  ui/            - widoki NiceGUI (login, history, training_form, exercises)
 alembic/
-  env.py               - środowisko uruchomieniowe migracji powiązane z metadanymi ORM
-  versions/            - skrypty migracji (0001_initial.py, 0002_exercise_uses_weight.py)
+  env.py         - środowisko migracji powiązane z metadanymi ORM
+  versions/      - skrypty migracji (0001_initial, 0002_exercise_uses_weight)
 \end{lstlisting}
 
 \subsection{Zarządzanie sesjami, transakcjami i migracjami schematu}
@@ -456,7 +459,7 @@ silnik MySQL samodzielnie gwarantował spójność danych przy operacjach usuwan
 
 \begin{table}[htbp]
 \centering\small
-\begin{tabular}{@{}p{4.6cm}p{2.2cm}p{8.2cm}@{}}
+\begin{tabular}{@{}L{4.6cm}L{2.2cm}L{8.2cm}@{}}
 \toprule
 \textbf{Związek (rodzic $\to$ dziecko)} & \textbf{Krotność} & \textbf{Reguła klucza obcego i uzasadnienie}\\
 \midrule
@@ -477,7 +480,8 @@ Oprócz kluczy obcych zdefiniowano więzy domenowe i indeksy wydajnościowe:
 \begin{itemize}[nosep]
   \item \texttt{ck\_run\_distance\_pos}: \texttt{CHECK (distance\_km > 0)} w tabeli \texttt{running\_details};
   \item \texttt{ck\_set\_reps\_pos}: \texttt{CHECK (repetitions > 0)} w tabeli \texttt{exercise\_set};
-  \item \texttt{ck\_set\_weight\_pos}: \texttt{CHECK (weight\_kg IS NULL OR weight\_kg > 0)} w tabeli \texttt{exercise\_set};
+  \item \texttt{ck\_set\_weight\_pos}: więz \texttt{CHECK (weight\_kg IS NULL OR weight\_kg > 0)}
+        w tabeli \texttt{exercise\_set};
   \item \texttt{uq\_exercise\_user\_name}: \texttt{UNIQUE (user\_id, name)} w tabeli \texttt{exercise};
   \item indeksy B-drzewa na kolumnach filtrujących i złączeniowych: \texttt{training(user\_id)},
         \texttt{training(training\_date)}, \texttt{exercise(user\_id)},
@@ -491,7 +495,7 @@ tabela~\ref{tab:slownik}.
 
 \begin{table}[htbp]
 \centering\footnotesize
-\begin{tabular}{@{}p{3.2cm}p{3.6cm}p{1.6cm}p{6.2cm}@{}}
+\begin{tabular}{@{}L{3.1cm}L{4.0cm}L{1.4cm}L{6.1cm}@{}}
 \toprule
 \textbf{Tabela} & \textbf{Kolumna i typ MySQL} & \textbf{NULL?} & \textbf{Przeznaczenie i więzy}\\
 \midrule
@@ -563,7 +567,7 @@ W trakcie realizacji wprowadzono dwa celowe, nieinwazyjne rozszerzenia:
 W warstwie aplikacyjnej tabele relacyjne odwzorowano na klasy modelu obiektowego SQLAlchemy 2.0
 (rys.~\ref{fig:orm}). Relacje o charakterze kompozycji (gdzie czas życia obiektu podrzędnego jest
 ściśle związany z agregatem \texttt{Training}) skonfigurowano z parametrami
-\texttt{cascade="all, delete-orphan"} oraz \texttt{passive\_deletes=True}. Dzięki temu zarówno
+\texttt{cascade=\textquotedbl{}all, delete-orphan\textquotedbl{}} oraz \texttt{passive\_deletes=True}. Dzięki temu zarówno
 podmiana listy ćwiczeń podczas edycji treningu w pamięci ORM (usuwanie tzw.\ sierot -- \emph{orphans}),
 jak i bezpośrednie usunięcie obiektu \texttt{Training} współpracują z natywnym mechanizmem
 \texttt{ON DELETE CASCADE} bazy MySQL.
@@ -644,8 +648,8 @@ jak i bezpośrednie usunięcie obiektu \texttt{Training} współpracują z natyw
     + training\_exercise: TrainingExercise
   \end{tabular}};
 
-  \draw[assoc] (T.north -| U.south) ++(1.4,0) |- (U.east) node[lbl, pos=0.25] {właściciel (N:1)};
-  \draw[assoc] ([xshift=14mm]T.north) |- (TT.west) node[lbl, pos=0.25] {typ (N:1)};
+  \draw[assoc] ([xshift=-14mm]T.north) -- ++(0, 0.95) -| (U.south) node[lbl, pos=0.25] {właściciel (N:1)};
+  \draw[assoc] ([xshift=14mm]T.north)  -- ++(0, 0.95) -| (TT.south) node[lbl, pos=0.25] {typ (N:1)};
   \draw[comp]  ([xshift=-12mm]T.south) -- ++(0,-0.9) -| (R.north) node[lbl, pos=0.25] {0..1 (delete-orphan)};
   \draw[comp]  ([xshift=12mm]T.south)  -- ++(0,-0.9) -| ([xshift=-8mm]TE.north) node[lbl, pos=0.25] {0..* (delete-orphan)};
   \draw[assoc] ([xshift=10mm]TE.north) -- ++(0, 3.3) -| (E.south) node[lbl, pos=0.22] {słownik (N:1)};
@@ -655,8 +659,8 @@ jak i bezpośrednie usunięcie obiektu \texttt{Training} współpracują z natyw
 \label{fig:orm}
 \end{figure}
 
-Kluczowy fragment deklaracji agregatu \texttt{Training} oraz kolekcji zależnych w pliku
-\texttt{app/models/training.py} przedstawiono poniżej:
+Kluczowy fragment deklaracji agregatu \texttt{Training} oraz jego kolekcji zależnych (plik
+\path{app/models/training.py}) przedstawiono poniżej:
 
 \begin{lstlisting}[language=Python]
 class Training(Base):
@@ -848,8 +852,8 @@ uwidacznia kluczowe cechy modelu relacyjnego:
         oraz wiersz \texttt{id = 4} należący do drugiego konta \texttt{user\_id = 2}), przy czym
         w tabeli historii w interfejsie (rys.~\ref{fig:historia}) użytkownik \texttt{michal\_kozak}
         widział wyłącznie własne rekordy, co dowodzi skutecznej izolacji danych;
-  \item tabela \texttt{running\_details} przechowuje szczegóły wyłącznie dla treningów o
-        \texttt{training\_type\_id = 1};
+  \item tabela \texttt{running\_details} przechowuje szczegóły wyłącznie dla treningów biegowych
+        (\texttt{training\_type\_id = 1});
   \item w tabeli \texttt{exercise\_set} serie ćwiczeń sztangowych przechowują dokładny ciężar
         (\texttt{100.00}, \texttt{62.50}), natomiast serie ćwiczenia kalistenicznego
         (\texttt{training\_exercise\_id = 3}) przechowują wartość \texttt{NULL}.
@@ -894,9 +898,9 @@ API ujmuje tabela~\ref{tab:api}.
 
 \uiscreen[0.52\textheight]{15-api-docs.png}{Automatyczna dokumentacja OpenAPI (Swagger UI) warstwy REST API.}{fig:api}
 
-\begin{table}[htbp]
+\begin{table}[H]
 \centering\small
-\begin{tabular}{@{}llp{8.8cm}@{}}
+\begin{tabular}{@{}llL{8.8cm}@{}}
 \toprule
 \textbf{Metoda} & \textbf{Ścieżka zasobu} & \textbf{Opis operacji i kody odpowiedzi}\\
 \midrule

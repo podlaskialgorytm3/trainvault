@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.22 (TeX Live 2022/dev/Debian) (preloaded format=pdflatex 2026.12.6)  7 DEC 2026 00:20
+This is pdfTeX, Version 3.141592653-2.6-1.40.22 (TeX Live 2022/dev/Debian) (preloaded format=pdflatex 2026.12.6)  7 DEC 2026 00:23
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -752,7 +752,7 @@ Package uniquecounter Info: New unique counter `rerunfilecheck' on input line 2
 )
 \Hy@SectionHShift=\skip56
 )
-LaTeX Font Info:    Trying to load font information for T1+lmr on input line 83
+LaTeX Font Info:    Trying to load font information for T1+lmr on input line 85
 .
 
 (/usr/share/texmf/tex/latex/lm/t1lmr.fd
@@ -766,36 +766,36 @@ File: l3backend-pdftex.def 2022-01-12 L3 backend support: PDF output (pdfTeX)
 (./sprawozdanie.aux)
 \openout1 = `sprawozdanie.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 83.
-LaTeX Font Info:    ... okay on input line 83.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 83.
-LaTeX Font Info:    ... okay on input line 83.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 83.
-LaTeX Font Info:    ... okay on input line 83.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 83.
-LaTeX Font Info:    ... okay on input line 83.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 83.
-LaTeX Font Info:    ... okay on input line 83.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 83.
-LaTeX Font Info:    ... okay on input line 83.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 83.
-LaTeX Font Info:    ... okay on input line 83.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 83.
-LaTeX Font Info:    ... okay on input line 83.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 83.
-LaTeX Font Info:    ... okay on input line 83.
-LaTeX Info: Redefining \microtypecontext on input line 83.
-Package microtype Info: Applying patch `item' on input line 83.
-Package microtype Info: Applying patch `toc' on input line 83.
-Package microtype Info: Applying patch `eqnum' on input line 83.
-Package microtype Info: Applying patch `footnote' on input line 83.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 85.
+LaTeX Font Info:    ... okay on input line 85.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 85.
+LaTeX Font Info:    ... okay on input line 85.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 85.
+LaTeX Font Info:    ... okay on input line 85.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 85.
+LaTeX Font Info:    ... okay on input line 85.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 85.
+LaTeX Font Info:    ... okay on input line 85.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 85.
+LaTeX Font Info:    ... okay on input line 85.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 85.
+LaTeX Font Info:    ... okay on input line 85.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 85.
+LaTeX Font Info:    ... okay on input line 85.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 85.
+LaTeX Font Info:    ... okay on input line 85.
+LaTeX Info: Redefining \microtypecontext on input line 85.
+Package microtype Info: Applying patch `item' on input line 85.
+Package microtype Info: Applying patch `toc' on input line 85.
+Package microtype Info: Applying patch `eqnum' on input line 85.
+Package microtype Info: Applying patch `footnote' on input line 85.
 Package microtype Info: Generating PDF output.
 Package microtype Info: Character protrusion enabled (level 2).
 Package microtype Info: Using default protrusion set `alltext'.
 Package microtype Info: Automatic font expansion enabled (level 2),
 (microtype)             stretch: 20, shrink: 20, step: 1, non-selected.
 Package microtype Info: Using default expansion set `alltext-nott'.
-LaTeX Info: Redefining \showhyphens on input line 83.
+LaTeX Info: Redefining \showhyphens on input line 85.
 Package microtype Info: No adjustment of tracking.
 Package microtype Info: No adjustment of interword spacing.
 Package microtype Info: No adjustment of character kerning.
@@ -864,7 +864,7 @@ e
 Package caption Info: Begin \AtBeginDocument code.
 Package caption Info: hyperref package is loaded.
 Package caption Info: End \AtBeginDocument code.
-Package hyperref Info: Link coloring OFF on input line 83.
+Package hyperref Info: Link coloring OFF on input line 85.
 
 (/usr/share/texlive/texmf-dist/tex/latex/hyperref/nameref.sty
 Package: nameref 2021-04-02 v2.47 Cross-referencing by name of section
@@ -877,9 +877,9 @@ Package: gettitlestring 2019/12/15 v1.6 Cleanup title references (HO)
 )
 \c@section@level=\count335
 )
-LaTeX Info: Redefining \ref on input line 83.
-LaTeX Info: Redefining \pageref on input line 83.
-LaTeX Info: Redefining \nameref on input line 83.
+LaTeX Info: Redefining \ref on input line 85.
+LaTeX Info: Redefining \pageref on input line 85.
+LaTeX Info: Redefining \nameref on input line 85.
 
 (./sprawozdanie.out) (./sprawozdanie.out)
 \@outlinefile=\write4
@@ -924,12 +924,12 @@ pdfTeX warning (ext4): destination with the same identifier (name{page.1}) has
 been already used, duplicate ignored
 <to be read again> 
                    \relax 
-l.101 \newpage
+l.103 \newpage
                [1] [2]
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <10.95> on input line 128.
+(Font)              <10.95> on input line 130.
 LaTeX Font Info:    Trying to load font information for T1+lmtt on input line 1
-32.
+34.
  (/usr/share/texmf/tex/latex/lm/t1lmtt.fd
 File: t1lmtt.fd 2009/10/30 v1.6 Font defs for Latin Modern
 )
@@ -937,328 +937,157 @@ Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             `lmtt' (encoding: T1).
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
-
-Underfull \hbox (badness 10000) in paragraph at lines 134--134
-[]|\T1/lmr/m/n/10.95 (+20) Ewidencja tre-nin-gów
- []
-
-
-Underfull \hbox (badness 2521) in paragraph at lines 138--138
-[]|\T1/lmr/m/n/10.95 (+20) Rejestracja tre-nin-gów
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 140--140
-[]|\T1/lmr/m/n/10.95 (+20) Zarz¡dzanie po-wi¡-za-
- []
-
-
-Underfull \hbox (badness 1609) in paragraph at lines 142--142
-[]|\T1/lmr/m/n/10.95 (+20) Katalog ¢wi-cze« si-ªo-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 171--171
-[]|\T1/lmr/m/n/10.95 (+20) Dystans biegu
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 173--173
-[]|\T1/lmr/m/n/10.95 (+20) ‘rednie t¦tno
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 174--174
-[]|\T1/lmr/m/n/10.95 (+20) Liczba po-wtó-rze«
- []
-
-
-Underfull \hbox (badness 3679) in paragraph at lines 177--177
-[]|\T1/lmr/m/n/10.95 (+20) Spójno±¢ tre-ningu si-ªo-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 178--178
-[]|\T1/lmr/m/n/10.95 (+20) Katalog ¢wi-cze«
- []
-
-
-Underfull \hbox (badness 3482) in paragraph at lines 178--179
-[]|\T1/lmr/m/n/10.95 (+20) Niepusta na-zwa uni-kalna w ob-r¦-bie konta u»yt-kow
--nika
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 179--179
-[]|\T1/lmr/m/n/10.95 (+20) Konto u»yt-kow-nika
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 204--205
-[]|\T1/lmr/m/n/10.95 (+20) Walidacja da-nych wej-±cio-wych, re-guªy mi¦dzy-polo
-we
- []
-
-[3] [4] [5] [6]
+ [3] [4]
+[5] [6]
 LaTeX Font Info:    Trying to load font information for TS1+lmr on input line 3
-07.
+10.
  (/usr/share/texmf/tex/latex/lm/ts1lmr.fd
 File: ts1lmr.fd 2009/10/30 v1.6 Font defs for Latin Modern
 )
-Overfull \hbox (25.59439pt too wide) in paragraph at lines 310--314
-[]\T1/lmr/m/n/12 (-20) migracja \T1/lmtt/m/n/12 0002_exercise_uses_weight \T1/l
-mr/m/n/12 (-20) roz-sze-rza ta-bel¦ \T1/lmtt/m/n/12 exercise \T1/lmr/m/n/12 (-2
-0) o ko-lumn¦ \T1/lmtt/m/n/12 uses_weight
+Underfull \hbox (badness 1708) in paragraph at lines 313--317
+[]\T1/lmr/m/n/12 (+20) migracja \T1/lmtt/m/n/12 0002_exercise_uses_weight \T1/l
+mr/m/n/12 (+20) roz-sze-rza ta-bel¦ \T1/lmtt/m/n/12 exercise \T1/lmr/m/n/12 (+2
+0) o ko-lumn¦
  []
 
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <5> on input line 446.
+(Font)              <5> on input line 449.
 LaTeX Font Info:    Font shape `T1/lmtt/bx/n' in size <8> not available
-(Font)              Font shape `T1/lmtt/b/n' tried instead on input line 446.
+(Font)              Font shape `T1/lmtt/b/n' tried instead on input line 449.
 [7]
-Underfull \hbox (badness 10000) in paragraph at lines 461--461
-[]|\T1/lmr/bx/n/10.95 (+20) Zwi¡zek (ro-dzic $\OMS/lmsy/m/n/10.95 !$
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 463--463
-[]|\T1/lmtt/m/n/10.95 training_type $\OMS/lmsy/m/n/10.95 !$
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 466--466
-[]|\T1/lmtt/m/n/10.95 training $\OMS/lmsy/m/n/10.95 !$
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 467--467
-[]|\T1/lmtt/m/n/10.95 training $\OMS/lmsy/m/n/10.95 !$
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 468--468
-[]|\T1/lmtt/m/n/10.95 exercise $\OMS/lmsy/m/n/10.95 !$
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 469--469
-[]|\T1/lmtt/m/n/10.95 training_exercise $\OMS/lmsy/m/n/10.95 !$
- []
-
-
-Overfull \hbox (60.82219pt too wide) in paragraph at lines 480--481
-[]\T1/lmtt/m/n/12 ck_set_weight_pos\T1/lmr/m/n/12 (-20) : \T1/lmtt/m/n/12 CHECK
- (weight_kg IS NULL OR weight_kg > 0) \T1/lmr/m/n/12 (-20) w ta-beli \T1/lmtt/m
-/n/12 exercise_set\T1/lmr/m/n/12 (-20) ; 
- []
-
-
-Overfull \hbox (11.5967pt too wide) in paragraph at lines 482--485
+Overfull \hbox (11.5967pt too wide) in paragraph at lines 486--489
 \T1/lmtt/m/n/12 training(training_date)\T1/lmr/m/n/12 (-20) , \T1/lmtt/m/n/12 e
 xercise(user_id)\T1/lmr/m/n/12 (-20) , \T1/lmtt/m/n/12 training_exercise(traini
 ng_id)
  []
 
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <10> on input line 494.
+(Font)              <10> on input line 498.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <7> on input line 494.
+(Font)              <7> on input line 498.
 
-Underfull \hbox (badness 10000) in paragraph at lines 499--499
-[]|\T1/lmtt/m/n/10 username \T1/lmr/m/n/10 (+20) VAR-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 500--500
-[]|\T1/lmtt/m/n/10 password_hash \T1/lmr/m/n/10 (+20) VAR-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 507--507
-[]|\T1/lmtt/m/n/10 training_type_id
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 513--513
-[]|\T1/lmtt/m/n/10 distance_km \T1/lmr/m/n/10 (+20) DE-CI-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 515--515
-[]|\T1/lmtt/m/n/10 average_heart_rate
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 516--516
-[]|\T1/lmtt/m/n/10 run_description
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 520--520
-[]|\T1/lmtt/m/n/10 muscle_group \T1/lmr/m/n/10 (+20) VAR-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 521--521
-[]|\T1/lmtt/m/n/10 uses_weight \T1/lmr/m/n/10 (+20) TI-NY-
- []
-
-
-Overfull \hbox (2.56961pt too wide) in paragraph at lines 530--530
-[]|\T1/lmtt/m/n/10 training_exercise_id
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 530--531
-[]|\T1/lmr/m/n/10 (+20) FK $\OMS/lmsy/m/n/10 !$ \T1/lmtt/m/n/10 training_exerci
-se.id
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 531--532
-[]|\T1/lmr/m/n/10 (+20) Numer ko-lejny se-rii w ¢wi-cze-niu
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 533--533
-[]|\T1/lmtt/m/n/10 weight_kg \T1/lmr/m/n/10 (+20) DE-CI-
+Overfull \hbox (1.04604pt too wide) in paragraph at lines 528--528
+[]|\T1/lmtt/m/n/10 training_exercise|  
  []
 
 [8]
 LaTeX Font Info:    Font shape `T1/lmtt/bx/n' in size <12> not available
-(Font)              Font shape `T1/lmtt/b/n' tried instead on input line 547.
- [9] [10]
-Overfull \hbox (75.4867pt too wide) in paragraph at lines 658--660
-[]\T1/lmr/m/n/12 (-20) Kluczowy frag-ment de-kla-ra-cji agre-gatu \T1/lmtt/m/n/
-12 Training \T1/lmr/m/n/12 (-20) oraz ko-lek-cji za-le»-nych w pliku \T1/lmtt/m
-/n/12 app/models/training.py
- []
-
-(/usr/share/texlive/texmf-dist/tex/latex/listings/lstlang1.sty
+(Font)              Font shape `T1/lmtt/b/n' tried instead on input line 551.
+ [9] [10] (/usr/share/texlive/texmf-dist/tex/latex/listings/lstlang1.sty
 File: lstlang1.sty 2020/03/24 1.8d listings language file
 )
 LaTeX Font Info:    Font shape `T1/lmtt/bx/n' in size <10> not available
-(Font)              Font shape `T1/lmtt/b/n' tried instead on input line 662.
- [11]
+(Font)              Font shape `T1/lmtt/b/n' tried instead on input line 666.
+
+[11]
 <screenshots/01-logowanie.png, id=289, 2208.25pt x 1124.2pt>
 File: screenshots/01-logowanie.png Graphic file (type png)
 <use screenshots/01-logowanie.png>
-Package pdftex.def Info: screenshots/01-logowanie.png  used on input line 763.
+Package pdftex.def Info: screenshots/01-logowanie.png  used on input line 767.
 (pdftex.def)             Requested size: 437.86832pt x 222.91478pt.
  [12]
 <screenshots/02-cwiczenia.png, id=298, 2409.0pt x 1244.65pt>
 File: screenshots/02-cwiczenia.png Graphic file (type png)
 <use screenshots/02-cwiczenia.png>
-Package pdftex.def Info: screenshots/02-cwiczenia.png  used on input line 772.
+Package pdftex.def Info: screenshots/02-cwiczenia.png  used on input line 776.
 (pdftex.def)             Requested size: 437.86526pt x 226.23038pt.
-
-[13 <./screenshots/01-logowanie.png (PNG copy)> <./screenshots/02-cwiczenia.png
- (PNG copy)>]
+ [13 <./screenshots/01-logowanie.png (PNG copy)> <./screenshots/02-cwiczenia.pn
+g (PNG copy)>]
 <screenshots/03-nowy-bieg.png, id=306, 2409.0pt x 1766.6pt>
 File: screenshots/03-nowy-bieg.png Graphic file (type png)
 <use screenshots/03-nowy-bieg.png>
-Package pdftex.def Info: screenshots/03-nowy-bieg.png  used on input line 788.
+Package pdftex.def Info: screenshots/03-nowy-bieg.png  used on input line 792.
 (pdftex.def)             Requested size: 425.07336pt x 311.72046pt.
 <screenshots/04-nowy-silowy.png, id=307, 2409.0pt x 2308.625pt>
 File: screenshots/04-nowy-silowy.png Graphic file (type png)
 <use screenshots/04-nowy-silowy.png>
-Package pdftex.def Info: screenshots/04-nowy-silowy.png  used on input line 789
+Package pdftex.def Info: screenshots/04-nowy-silowy.png  used on input line 793
 .
 (pdftex.def)             Requested size: 384.41864pt x 368.4012pt.
  [14 <./screenshots/03-nowy-bieg.png (PNG copy)>]
 <screenshots/05-walidacja.png, id=315, 2409.0pt x 1766.6pt>
 File: screenshots/05-walidacja.png Graphic file (type png)
 <use screenshots/05-walidacja.png>
-Package pdftex.def Info: screenshots/05-walidacja.png  used on input line 797.
+Package pdftex.def Info: screenshots/05-walidacja.png  used on input line 801.
 (pdftex.def)             Requested size: 425.07336pt x 311.72046pt.
- [15 <./screenshots/04-nowy-silowy.png (PNG copy)>]
+
+[15 <./screenshots/04-nowy-silowy.png (PNG copy)>]
 <screenshots/06-historia.png, id=323, 2569.6pt x 1405.25pt>
 File: screenshots/06-historia.png Graphic file (type png)
 <use screenshots/06-historia.png>
-Package pdftex.def Info: screenshots/06-historia.png  used on input line 806.
+Package pdftex.def Info: screenshots/06-historia.png  used on input line 810.
 (pdftex.def)             Requested size: 437.88487pt x 239.46828pt.
 <screenshots/07-filtrowanie.png, id=324, 2569.6pt x 1084.05pt>
 File: screenshots/07-filtrowanie.png Graphic file (type png)
 <use screenshots/07-filtrowanie.png>
-Package pdftex.def Info: screenshots/07-filtrowanie.png  used on input line 807
+Package pdftex.def Info: screenshots/07-filtrowanie.png  used on input line 811
 .
 (pdftex.def)             Requested size: 437.88487pt x 184.73267pt.
  [16 <./screenshots/05-walidacja.png (PNG copy)>]
 <screenshots/08-szczegoly.png, id=332, 2569.6pt x 1806.75pt>
 File: screenshots/08-szczegoly.png Graphic file (type png)
 <use screenshots/08-szczegoly.png>
-Package pdftex.def Info: screenshots/08-szczegoly.png  used on input line 813.
+Package pdftex.def Info: screenshots/08-szczegoly.png  used on input line 817.
 (pdftex.def)             Requested size: 437.88487pt x 307.88779pt.
  [17 <./screenshots/06-historia.png (PNG copy)> <./screenshots/07-filtrowanie.p
 ng (PNG copy)>]
 <screenshots/09-edycja.png, id=340, 2409.0pt x 2499.3375pt>
 File: screenshots/09-edycja.png Graphic file (type png)
 <use screenshots/09-edycja.png>
-Package pdftex.def Info: screenshots/09-edycja.png  used on input line 822.
+Package pdftex.def Info: screenshots/09-edycja.png  used on input line 826.
 (pdftex.def)             Requested size: 355.0855pt x 368.4012pt.
 <screenshots/10-usuwanie.png, id=341, 2569.6pt x 1405.25pt>
 File: screenshots/10-usuwanie.png Graphic file (type png)
 <use screenshots/10-usuwanie.png>
-Package pdftex.def Info: screenshots/10-usuwanie.png  used on input line 823.
+Package pdftex.def Info: screenshots/10-usuwanie.png  used on input line 827.
 (pdftex.def)             Requested size: 437.88487pt x 239.46828pt.
- [18 <./screenshots/08-szczegoly.png (PNG copy)>]
-(/usr/share/texlive/texmf-dist/tex/latex/listings/lstlang1.sty
+ [18 <./screenshots/08-szczegoly.png (PNG copy)>] (/usr/share/texlive/texmf-dis
+t/tex/latex/listings/lstlang1.sty
 File: lstlang1.sty 2020/03/24 1.8d listings language file
 ) [19 <./screenshots/09-edycja.png (PNG copy)> <./screenshots/10-usuwanie.png (
 PNG copy)>]
-Overfull \hbox (39.14063pt too wide) in paragraph at lines 851--853
-[]\T1/lmr/m/n/12 (-20) tabela \T1/lmtt/m/n/12 running_details \T1/lmr/m/n/12 (-
-20) prze-cho-wuje szcze-góªy wy-ª¡cz-nie dla tre-nin-gów o \T1/lmtt/m/n/12 trai
-ning_type_id
- []
-
 <screenshots/11-baza-tabele.png, id=356, 1770.615pt x 1515.6625pt>
 File: screenshots/11-baza-tabele.png Graphic file (type png)
 <use screenshots/11-baza-tabele.png>
-Package pdftex.def Info: screenshots/11-baza-tabele.png  used on input line 858
+Package pdftex.def Info: screenshots/11-baza-tabele.png  used on input line 862
 .
 (pdftex.def)             Requested size: 397.26347pt x 340.06114pt.
 <screenshots/12-baza-dane.png, id=357, 1770.615pt x 1889.0575pt>
 File: screenshots/12-baza-dane.png Graphic file (type png)
 <use screenshots/12-baza-dane.png>
-Package pdftex.def Info: screenshots/12-baza-dane.png  used on input line 859.
+Package pdftex.def Info: screenshots/12-baza-dane.png  used on input line 863.
 (pdftex.def)             Requested size: 345.30907pt x 368.40797pt.
 [20] [21 <./screenshots/11-baza-tabele.png (PNG copy)>]
 <screenshots/13-baza-join.png, id=378, 1770.615pt x 1104.125pt>
 File: screenshots/13-baza-join.png Graphic file (type png)
 <use screenshots/13-baza-join.png>
-Package pdftex.def Info: screenshots/13-baza-join.png  used on input line 873.
+Package pdftex.def Info: screenshots/13-baza-join.png  used on input line 877.
 (pdftex.def)             Requested size: 437.87059pt x 273.04855pt.
  [22 <./screenshots/12-baza-dane.png (PNG copy)>]
 <screenshots/14-baza-kaskada.png, id=393, 1770.615pt x 1403.2425pt>
 File: screenshots/14-baza-kaskada.png Graphic file (type png)
 <use screenshots/14-baza-kaskada.png>
 Package pdftex.def Info: screenshots/14-baza-kaskada.png  used on input line 88
-5.
+9.
 (pdftex.def)             Requested size: 429.08995pt x 340.06107pt.
  [23 <./screenshots/13-baza-join.png (PNG copy)>]
 <screenshots/15-api-docs.png, id=401, 2489.3pt x 3029.3175pt>
 File: screenshots/15-api-docs.png Graphic file (type png)
 <use screenshots/15-api-docs.png>
-Package pdftex.def Info: screenshots/15-api-docs.png  used on input line 895.
+Package pdftex.def Info: screenshots/15-api-docs.png  used on input line 899.
 (pdftex.def)             Requested size: 302.72937pt x 368.40211pt.
 
-[24 <./screenshots/14-baza-kaskada.png (PNG copy)>]
-Underfull \hbox (badness 4531) in paragraph at lines 903--904
-[]|\T1/lmr/m/n/10.95 (+20) Rejestracja no-wego u»yt-kow-nika (\T1/lmtt/m/n/10.9
-5 201 Created\T1/lmr/m/n/10.95 (+20) ,
- []
-
-[25 <./screenshots/15-api-docs.png (PNG copy)>] [26] (./sprawozdanie.aux)
+[24 <./screenshots/14-baza-kaskada.png (PNG copy)>] [25 <./screenshots/15-api-d
+ocs.png (PNG copy)>] [26] [27] (./sprawozdanie.aux)
 Package rerunfilecheck Info: File `sprawozdanie.out' has not changed.
 (rerunfilecheck)             Checksum: 80675F89F72829261AA787FF85D607A2;7866.
  ) 
 Here is how much of TeX's memory you used:
- 28472 strings out of 480212
- 519531 string characters out of 5895275
- 1266407 words of memory out of 5000000
- 45566 multiletter control sequences out of 15000+600000
- 566371 words of font info for 193 fonts, out of 8000000 for 9000
+ 28462 strings out of 480212
+ 519439 string characters out of 5895275
+ 1211130 words of memory out of 5000000
+ 45567 multiletter control sequences out of 15000+600000
+ 565931 words of font info for 187 fonts, out of 8000000 for 9000
  34 hyphenation exceptions out of 8191
  84i,15n,80p,1009b,1431s stack positions out of 5000i,500n,10000p,200000b,80000s
 {/usr/share/texmf/fonts/enc/dvips/lm/lm-mathit.enc}{/usr/share/texmf/fonts/en
@@ -1274,10 +1103,10 @@ texmf/fonts/type1/public/lm/lmri10.pfb></usr/share/texmf/fonts/type1/public/lm/
 lmri12.pfb></usr/share/texmf/fonts/type1/public/lm/lmsy10.pfb></usr/share/texmf
 /fonts/type1/public/lm/lmtk10.pfb></usr/share/texmf/fonts/type1/public/lm/lmtt1
 0.pfb></usr/share/texmf/fonts/type1/public/lm/lmtt12.pfb>
-Output written on sprawozdanie.pdf (27 pages, 2660810 bytes).
+Output written on sprawozdanie.pdf (28 pages, 2659098 bytes).
 PDF statistics:
- 529 PDF objects out of 1000 (max. 8388607)
- 447 compressed objects within 5 object streams
- 144 named destinations out of 1000 (max. 500000)
+ 535 PDF objects out of 1000 (max. 8388607)
+ 452 compressed objects within 5 object streams
+ 145 named destinations out of 1000 (max. 500000)
  56656 words of extra memory for PDF output out of 61914 (max. 10000000)
 
