@@ -30,7 +30,10 @@ def create_exercise(db: Session, user_id: int, data: ExerciseIn) -> m.Exercise:
 
 def update_exercise(db: Session, user_id: int, ex_id: int, data: ExerciseIn) -> m.Exercise:
     ex = _own_exercise(db, ex_id, user_id)
-    ex.name, ex.muscle_group = data.name, data.muscle_group
+    if ex.uses_weight != data.uses_weight and db.scalar(
+            select(m.TrainingExercise.id).where(m.TrainingExercise.exercise_id == ex_id).limit(1)):
+        raise ValueError("Nie można zmienić obciążenia ćwiczenia użytego w treningach")
+    ex.name, ex.muscle_group, ex.uses_weight = data.name, data.muscle_group, data.uses_weight
     db.flush()
     return ex
 

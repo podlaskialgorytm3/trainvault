@@ -13,14 +13,16 @@ def exercises_page():
 
     def load():
         with SessionLocal() as db:
-            rows = [{"id": e.id, "name": e.name, "muscle_group": e.muscle_group or ""}
+            rows = [{"id": e.id, "name": e.name, "muscle_group": e.muscle_group or "",
+                     "weight": "tak" if e.uses_weight else "nie", "uses_weight": e.uses_weight}
                     for e in s.list_exercises(db, uid()) if e.user_id == uid()]
         table.rows = rows
         table.update()
 
     def add():
         try:
-            data = s.ExerciseIn(name=name.value.strip(), muscle_group=group.value.strip() or None)
+            data = s.ExerciseIn(name=name.value.strip(), muscle_group=group.value.strip() or None,
+                                uses_weight=uw.value)
             with SessionLocal() as db:
                 s.create_exercise(db, uid(), data)
                 db.commit()
@@ -28,6 +30,7 @@ def exercises_page():
             ui.notify(err_text(e), type="negative")
             return
         name.set_value("")
+        uw.set_value(True)
         group.set_value("")
         load()
 
@@ -35,10 +38,12 @@ def exercises_page():
         with ui.dialog() as d, ui.card():
             n = ui.input("Nazwa", value=row["name"])
             g = ui.input("Partia mięśniowa", value=row["muscle_group"])
+            u = ui.checkbox("Z obciążeniem (kg)", value=row["uses_weight"])
 
             def go():
                 try:
-                    data = s.ExerciseIn(name=n.value.strip(), muscle_group=g.value.strip() or None)
+                    data = s.ExerciseIn(name=n.value.strip(), muscle_group=g.value.strip() or None,
+                                    uses_weight=u.value)
                     with SessionLocal() as db:
                         s.update_exercise(db, uid(), row["id"], data)
                         db.commit()
@@ -65,9 +70,11 @@ def exercises_page():
     with ui.row().classes("items-end mx-4 gap-4"):
         name = ui.input("Nazwa ćwiczenia")
         group = ui.input("Partia mięśniowa")
+        uw = ui.checkbox("Z obciążeniem (kg)", value=True)
         ui.button("Dodaj", icon="add", on_click=add)
     cols = [{"name": "name", "label": "Nazwa", "field": "name", "align": "left"},
             {"name": "muscle_group", "label": "Partia", "field": "muscle_group", "align": "left"},
+            {"name": "weight", "label": "Z kg", "field": "weight", "align": "left"},
             {"name": "actions", "label": "", "field": "id"}]
     table = ui.table(columns=cols, rows=[], row_key="id").classes("m-4 w-full max-w-2xl")
     table.add_slot("body-cell-actions", """

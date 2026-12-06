@@ -20,7 +20,13 @@ def _fill_children(db: Session, t: m.Training, data: TrainingIn, user_id: int) -
         if not ex or ex.user_id not in (None, user_id):
             raise ValueError("Nieprawidłowe ćwiczenie")
         te = m.TrainingExercise(exercise_id=e.exercise_id, order_no=i)
-        te.sets = [m.ExerciseSet(set_number=n, **s.model_dump()) for n, s in enumerate(e.sets, 1)]
+        for s in e.sets:
+            if ex.uses_weight and s.weight_kg is None:
+                raise ValueError(f"Podaj ciężar (kg) dla ćwiczenia: {ex.name}")
+        te.sets = [
+            m.ExerciseSet(set_number=n, repetitions=s.repetitions,
+                          weight_kg=s.weight_kg if ex.uses_weight else None)
+            for n, s in enumerate(e.sets, 1)]
         t.exercises.append(te)
 
 

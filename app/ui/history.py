@@ -17,7 +17,8 @@ def summary(t: dict) -> str:
             parts.append(r["run_description"])
         return ", ".join(parts)
     return "; ".join(
-        f"{e['name']}: " + ", ".join(f"{x['repetitions']}×{x['weight_kg']:g} kg" for x in e["sets"])
+        f"{e['name']}: " + ", ".join((f"{x['repetitions']}×{x['weight_kg']:g} kg" if x['weight_kg'] is not None
+                    else f"{x['repetitions']} powt.") for x in e["sets"])
         for e in t["exercises"])
 
 

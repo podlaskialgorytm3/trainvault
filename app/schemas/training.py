@@ -7,7 +7,7 @@ from ..constants import PACE_RE, RUN, STRENGTH
 
 class SetIn(BaseModel):
     repetitions: int = Field(gt=0, le=1000)
-    weight_kg: float = Field(gt=0, le=1000)
+    weight_kg: float | None = Field(default=None, gt=0, le=1000)
 
 
 class ExerciseEntryIn(BaseModel):

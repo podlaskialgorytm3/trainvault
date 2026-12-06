@@ -14,6 +14,7 @@ def training_form(tid: int | None):
     with SessionLocal() as db:
         ex_options = {e.id: e.name + (f" ({e.muscle_group})" if e.muscle_group else "")
                       for e in s.list_exercises(db, uid())}
+        ex_weight = {e.id: e.uses_weight for e in s.list_exercises(db, uid())}
         if tid:
             try:
                 t = s.training_out(s.get_training(db, uid(), tid))
@@ -68,14 +69,18 @@ def training_form(tid: int | None):
             for i, e in enumerate(state["exercises"]):
                 with ui.card().classes("w-full"):
                     with ui.row().classes("items-center w-full"):
-                        ui.select(ex_options, label=f"Ćwiczenie {i + 1}").bind_value(e, "exercise_id").classes("w-72")
+                        ui.select(ex_options, label=f"Ćwiczenie {i + 1}",
+                                  on_change=lambda _: body.refresh()).bind_value(e, "exercise_id").classes("w-72")
                         ui.button(icon="delete", color="negative",
                                   on_click=lambda i=i: (state["exercises"].pop(i), body.refresh())).props("flat")
                     for j, x in enumerate(e["sets"]):
                         with ui.row().classes("items-center"):
                             ui.label(f"Seria {j + 1}").classes("w-16")
                             ui.number("Powtórzenia", min=1, precision=0).bind_value(x, "reps").classes("w-32")
-                            ui.number("Ciężar (kg)", min=0, format="%.2f").bind_value(x, "weight").classes("w-32")
+                            if ex_weight.get(e["exercise_id"], True):
+                                ui.number("Ciężar (kg)", min=0, format="%.2f").bind_value(x, "weight").classes("w-32")
+                            else:
+                                x["weight"] = None
                             ui.button(icon="close", on_click=lambda e=e, j=j: (e["sets"].pop(j), body.refresh())).props("flat dense")
                     ui.button("Dodaj serię", icon="add",
                               on_click=lambda e=e: (e["sets"].append({"reps": None, "weight": None}), body.refresh())).props("flat")

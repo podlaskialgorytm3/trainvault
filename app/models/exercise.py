@@ -2,7 +2,8 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from sqlalchemy import CheckConstraint, ForeignKey, Integer, Numeric, String, UniqueConstraint
+from sqlalchemy import Boolean, CheckConstraint, ForeignKey, Integer, Numeric, String, UniqueConstraint
+from sqlalchemy.sql import true
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from ..db import Base
@@ -17,6 +18,8 @@ class Exercise(Base):
     id: Mapped[int] = mapped_column(primary_key=True)
     name: Mapped[str] = mapped_column(String(100))
     muscle_group: Mapped[str | None] = mapped_column(String(50))
+    # False = ćwiczenie bez obciążenia (np. podciąganie) – serie bez kg
+    uses_weight: Mapped[bool] = mapped_column(Boolean, default=True, server_default=true())
     # własne ćwiczenia użytkownika
     user_id: Mapped[int | None] = mapped_column(ForeignKey("user.id", ondelete="CASCADE"), index=True)
 
@@ -40,7 +43,7 @@ class ExerciseSet(Base):
     __tablename__ = "exercise_set"
     __table_args__ = (
         CheckConstraint("repetitions > 0", name="ck_set_reps_pos"),
-        CheckConstraint("weight_kg > 0", name="ck_set_weight_pos"),
+        CheckConstraint("weight_kg IS NULL OR weight_kg > 0", name="ck_set_weight_pos"),
     )
     id: Mapped[int] = mapped_column(primary_key=True)
     training_exercise_id: Mapped[int] = mapped_column(
@@ -48,6 +51,6 @@ class ExerciseSet(Base):
     )
     set_number: Mapped[int] = mapped_column(Integer)
     repetitions: Mapped[int] = mapped_column(Integer)
-    weight_kg: Mapped[float] = mapped_column(Numeric(6, 2))
+    weight_kg: Mapped[float | None] = mapped_column(Numeric(6, 2))
 
     training_exercise: Mapped[TrainingExercise] = relationship(back_populates="sets")
