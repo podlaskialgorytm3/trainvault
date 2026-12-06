@@ -1,0 +1,590 @@
+\documentclass[12pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[polish]{babel}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{caption}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, fit, calc, backgrounds}
+\usepackage[hidelinks]{hyperref}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.6em}
+\captionsetup{font=small, labelfont=bf}
+
+\lstdefinestyle{code}{
+  basicstyle=\ttfamily\footnotesize,
+  backgroundcolor=\color{black!4},
+  frame=single, rulecolor=\color{black!25},
+  breaklines=true, columns=fullflexible, keepspaces=true,
+  keywordstyle=\color{blue!60!black}\bfseries,
+  commentstyle=\color{green!40!black}\itshape,
+  showstringspaces=false
+}
+\lstset{style=code}
+\lstdefinelanguage{SQLx}{
+  language=SQL, morekeywords={SHOW,TABLES,DESCRIBE,CASCADE,CONSTRAINT,CHECK,REFERENCES}, sensitive=false
+}
+
+% --- zrzut ekranu: jeśli plik istnieje, wstawia go; w przeciwnym razie ramkę-zaślepkę ---
+\newcommand{\screen}[3]{%
+  \begin{figure}[H]\centering
+  \IfFileExists{screenshots/#1}{%
+    \includegraphics[width=\textwidth,height=0.42\textheight,keepaspectratio]{screenshots/#1}}{%
+    \fbox{\parbox[c][5cm][c]{0.9\textwidth}{\centering\itshape Miejsce na zrzut ekranu: \texttt{#1}}}}
+  \caption{#2}\label{#3}
+  \end{figure}}
+
+% --- tabela ERD w TikZ ---
+\tikzset{
+  ent/.style={draw=black!70, fill=white, rounded corners=1pt, inner sep=3pt, font=\scriptsize},
+  rel/.style={-{Latex[length=2mm]}, thick, black!70},
+  plain/.style={thick, black!70},
+  card/.style={font=\scriptsize\bfseries, fill=white, inner sep=1pt}
+}
+\newcommand{\entity}[4]{% id, tytuł, pozycja, kolumny
+  \node[ent] (#1) at (#3) {\begin{tabular}{@{}l@{}}\textbf{\ttfamily #2}\\[-1pt]\hline\\[-8pt]#4\end{tabular}};}
+
+\begin{document}
+
+% ======================= STRONA TYTUŁOWA =======================
+\begin{titlepage}
+  \centering
+  \vspace*{3cm}
+  {\Huge\bfseries Sprawozdanie z projektu\par}
+  \vspace{1.5cm}
+  {\Large Aplikacja do ewidencji treningów biegowych i siłowych\par}
+  \vspace{3cm}
+  {\large\textbf{Przedmiot:} Metody tworzenia aplikacji bazodanowych\par}
+  \vspace{0.8cm}
+  {\large\textbf{Autor:} Michał Kozak 337572\par}
+  \vfill
+  {\large \today\par}
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+% ======================= 1. WPROWADZENIE I ZAKRES =======================
+\section{Zakres funkcjonalny}
+
+Celem projektu było wykonanie aplikacji webowej pełniącej funkcję osobistego dziennika
+treningowego. Aplikacja umożliwia zapisywanie i przeglądanie treningów biegowych oraz
+siłowych, ze szczególnym naciskiem na poprawnie zaprojektowaną relacyjną bazę danych
+MySQL oraz pełen zestaw operacji CRUD. Zakres funkcjonalny został zrealizowany zgodnie
+z propozycją projektu, a dodatkowo rozszerzony o proste konta użytkowników oraz ćwiczenia
+bez obciążenia (por. rozdz.~\ref{sec:zmiany}).
+
+\subsection{Zrealizowane operacje}
+
+\begin{table}[H]
+\centering\small
+\begin{tabular}{@{}p{4.1cm}p{10.3cm}@{}}
+\toprule
+\textbf{Obszar} & \textbf{Zrealizowane operacje}\\
+\midrule
+Konta użytkowników & rejestracja, logowanie, wylogowanie; każdy użytkownik widzi wyłącznie własne dane\\
+Treningi (CRUD) & dodawanie, przeglądanie, edycja i usuwanie zapisów treningowych wraz z datą i notatką\\
+Trening biegowy & zapis dystansu (km), tempa (format \texttt{m:ss} na km), średniego tętna oraz opisu rodzaju biegu (np.\ \emph{long run})\\
+Trening siłowy & zapis ćwiczeń z katalogu, ich kolejności oraz serii (powtórzenia, ciężar w kg)\\
+Powiązania & dodawanie, edycja i usuwanie ćwiczeń przypisanych do treningu oraz ich serii\\
+Katalog ćwiczeń & dodawanie, edycja i usuwanie własnych ćwiczeń (partia mięśniowa, znacznik ćwiczenia z obciążeniem lub bez)\\
+Spójność danych & kaskadowe usuwanie danych powiązanych z treningiem (szczegóły biegu, ćwiczenia, serie)\\
+Historia & przeglądanie treningów w tabeli, sortowanie, podgląd szczegółów w oknie dialogowym\\
+Filtrowanie & filtrowanie według zakresu dat oraz rodzaju aktywności\\
+Walidacja & dodatni dystans, ciężar i liczba powtórzeń, poprawny format tempa, zakres tętna, spójność rodzaju treningu z danymi\\
+REST API & komplet operacji CRUD dla treningów i ćwiczeń udostępniony jako API z automatyczną dokumentacją\\
+\bottomrule
+\end{tabular}
+\caption{Lista zrealizowanych operacji.}
+\end{table}
+
+\subsection{Reguły walidacji}
+
+\begin{table}[H]
+\centering\small
+\begin{tabular}{@{}p{4.3cm}p{10.1cm}@{}}
+\toprule
+\textbf{Pole} & \textbf{Reguła}\\
+\midrule
+Dystans (km) & liczba większa od 0 (do 1000)\\
+Tempo & format \texttt{m:ss}, sekundy 00--59, np.\ \texttt{5:30}\\
+Średnie tętno & opcjonalne, zakres 30--250\\
+Powtórzenia & liczba całkowita większa od 0\\
+Ciężar (kg) & większy od 0 dla ćwiczeń z obciążeniem; puste dla ćwiczeń bez obciążenia\\
+Trening biegowy & wymaga danych biegu, nie może zawierać ćwiczeń\\
+Trening siłowy & wymaga co najmniej jednego ćwiczenia z co najmniej jedną serią\\
+Nazwa użytkownika / hasło & odpowiednio min.\ 3 i min.\ 6 znaków; nazwa użytkownika unikalna\\
+\bottomrule
+\end{tabular}
+\caption{Zasady walidacji danych.}
+\end{table}
+
+Walidacja jest realizowana dwuwarstwowo: w aplikacji (modele Pydantic) oraz w samej bazie
+danych (ograniczenia \texttt{CHECK}, \texttt{UNIQUE}, \texttt{NOT NULL}, klucze obce).
+
+% ======================= 2. ARCHITEKTURA =======================
+\section{Architektura techniczna}
+
+\subsection{Zastosowane technologie}
+
+\begin{table}[H]
+\centering\small
+\begin{tabular}{@{}p{3.6cm}p{10.8cm}@{}}
+\toprule
+\textbf{Technologia} & \textbf{Zastosowanie}\\
+\midrule
+Python 3 & język implementacji całej aplikacji\\
+FastAPI & backend, REST API, automatyczna dokumentacja (OpenAPI)\\
+NiceGUI & interfejs użytkownika w Pythonie: formularze, tabele, okna dialogowe; działa w tym samym procesie co FastAPI\\
+Pydantic & definicja schematów danych i walidacja wejścia\\
+SQLAlchemy 2 & mapowanie obiektowo-relacyjne (ORM) i komunikacja z bazą\\
+Alembic & wersjonowanie schematu bazy danych (migracje)\\
+PyMySQL & sterownik połączenia z MySQL\\
+MySQL 8 & relacyjna baza danych\\
+Docker & uruchomienie bazy MySQL w kontenerze, możliwość konteneryzacji aplikacji\\
+\bottomrule
+\end{tabular}
+\caption{Stos technologiczny.}
+\end{table}
+
+Wybór interfejsu napisanego w Pythonie (NiceGUI) pozwolił uruchamiać backend i frontend w jednym
+procesie, co upraszcza hosting: całość stanowi jedną aplikację konfigurowaną przez zmienne
+środowiskowe (adres bazy danych, klucz sesji, port).
+
+\subsection{Architektura warstwowa}
+
+Aplikacja ma budowę warstwową. Warstwy interfejsu (UI oraz REST API) nie komunikują się z bazą
+bezpośrednio, lecz korzystają z warstwy serwisowej, w której znajduje się cała logika biznesowa.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  box/.style={draw=black!70, rounded corners=2pt, minimum height=9mm, align=center, font=\small, fill=blue!6},
+  arr/.style={-{Latex[length=2.2mm]}, thick, black!70},
+  node distance=7mm]
+  \node[box, minimum width=3.4cm] (ui) {Interfejs\\(NiceGUI)};
+  \node[box, minimum width=3.4cm, right=12mm of ui] (api) {REST API\\(FastAPI)};
+  \node[box, minimum width=8.2cm, below=9mm of $(ui)!0.5!(api)$] (srv) {Warstwa serwisowa (logika, uprawnienia, CRUD)};
+  \node[box, minimum width=3.6cm, below=9mm of srv.south west, anchor=north west] (sch) {Schematy Pydantic\\(walidacja)};
+  \node[box, minimum width=3.6cm, below=9mm of srv.south east, anchor=north east] (mod) {Modele ORM\\(SQLAlchemy)};
+  \node[box, minimum width=8.2cm, below=9mm of $(sch)!0.5!(mod)$, fill=green!8] (db) {Baza danych MySQL 8 (migracje: Alembic)};
+  \node[above=4mm of $(ui)!0.5!(api)$, font=\small\itshape] (br) {Przeglądarka / klient HTTP};
+  \draw[arr] (br.south west)++(0.2,0) -- (ui.north);
+  \draw[arr] (br.south east)++(-0.2,0) -- (api.north);
+  \draw[arr] (ui.south) -- ($(srv.north west)!0.25!(srv.north east)$);
+  \draw[arr] (api.south) -- ($(srv.north west)!0.75!(srv.north east)$);
+  \draw[arr] (srv.south) ++(-2.2,0) -- (sch.north);
+  \draw[arr] (srv.south) ++(2.2,0) -- (mod.north);
+  \draw[arr] (mod.south) -- ++(0,-0.4) -| ($(db.north east)+(-1,0)$);
+\end{tikzpicture}
+\caption{Architektura warstwowa aplikacji.}
+\end{figure}
+
+\subsection{Struktura kodu}
+
+\begin{lstlisting}
+app/
+  main.py          - zlozenie aplikacji (API + UI)
+  db.py            - polaczenie z baza, sesje
+  constants.py     - stale (rodzaje treningow, format tempa)
+  models/          - modele ORM: user, training, exercise
+  schemas/         - schematy walidacji: user, exercise, training
+  services/        - logika: auth, exercises, trainings, serializers
+  api/             - routery REST: auth, trainings, exercises, deps
+  ui/              - strony: login, history, training_form, exercises
+alembic/versions/  - migracje schematu bazy
+\end{lstlisting}
+
+\subsection{Uwierzytelnianie i bezpieczeństwo}
+
+Hasła nie są przechowywane jawnie; zapisywany jest wynik funkcji PBKDF2-HMAC-SHA256
+(200\,000 iteracji) z losową solą. Interfejs graficzny utrzymuje sesję użytkownika po stronie
+serwera (magazyn sesji powiązany z kluczem tajnym), a REST API używa uwierzytelniania HTTP Basic.
+Każda operacja na treningu lub ćwiczeniu jest wykonywana z filtrem identyfikatora użytkownika,
+dlatego dane jednego użytkownika są niedostępne dla innych (próba dostępu kończy się
+błędem 404). Dostęp do bazy odbywa się wyłącznie przez zapytania parametryzowane ORM, co chroni
+przed iniekcją SQL.
+
+\subsection{Migracje bazy danych}
+
+Schemat jest zarządzany przez Alembic. Migracja \texttt{0001} tworzy wszystkie tabele i wypełnia
+słownik rodzajów treningu (\emph{Bieg}, \emph{Siłowy}), a migracja \texttt{0002} dodaje obsługę
+ćwiczeń bez obciążenia. Aktualizacja bazy do bieżącej wersji odbywa się poleceniem
+\texttt{alembic upgrade head}.
+
+% ======================= 3. SCHEMAT BAZY I OBIEKTÓW =======================
+\section{Schemat bazy danych i obiektów}
+
+\subsection{Model relacyjny}
+
+Zgodnie z propozycją projektu baza zawiera sześć tabel merytorycznych: \texttt{training\_type},
+\texttt{training}, \texttt{running\_details}, \texttt{exercise}, \texttt{training\_exercise}
+oraz \texttt{exercise\_set}. Wspólne dane każdego treningu (w tym data) przechowuje jedna tabela
+\texttt{training}, a szczegóły właściwe dla biegania i treningu siłowego znajdują się w osobnych
+tabelach. Dodatkowo zastosowano tabelę \texttt{user} obsługującą konta użytkowników.
+Model jest znormalizowany (3NF): słowniki (rodzaj treningu, katalog ćwiczeń) są wydzielone,
+a żadne dane nie powtarzają się pomiędzy wierszami tabel.
+
+\begin{figure}[H]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}
+  \entity{user}{user}{0,0}{%
+    \underline{id} (PK)\\ username (UNIQUE)\\ password\_hash}
+  \entity{tt}{training\_type}{8.5,0}{%
+    \underline{id} (PK)\\ name (UNIQUE)}
+  \entity{ex}{exercise}{17,0}{%
+    \underline{id} (PK)\\ name\\ muscle\_group\\ uses\_weight\\ user\_id (FK, NULL)}
+  \entity{tr}{training}{4.2,-5.2}{%
+    \underline{id} (PK)\\ user\_id (FK)\\ training\_type\_id (FK)\\ training\_date\\ notes}
+  \entity{rd}{running\_details}{-1.5,-11}{%
+    \underline{id} (PK)\\ training\_id (FK, UNIQUE)\\ distance\_km\\ pace\\ average\_heart\_rate\\ run\_description}
+  \entity{te}{training\_exercise}{9,-11}{%
+    \underline{id} (PK)\\ training\_id (FK)\\ exercise\_id (FK)\\ order\_no}
+  \entity{es}{exercise\_set}{17.5,-11}{%
+    \underline{id} (PK)\\ training\_exercise\_id (FK)\\ set\_number\\ repetitions\\ weight\_kg (NULL)}
+
+  % user 1:N exercise (własne ćwiczenia) – nad tabelami
+  \draw[plain] (user.north) -- ++(0,1.2) -| (ex.north);
+  \node[card] at ($(user.north)+(0.4,1.4)$) {1};
+  \node[card] at ($(ex.north)+(0,1.4)$) {0..N};
+  % user 1:N training
+  \draw[plain] (user.south) -- (tr.north west);
+  \node[card] at ($(user.south)!0.15!(tr.north west)$) {1};
+  \node[card] at ($(user.south)!0.85!(tr.north west)$) {N};
+  % training_type 1:N training
+  \draw[plain] (tt.south) -- (tr.north east);
+  \node[card] at ($(tt.south)!0.15!(tr.north east)$) {1};
+  \node[card] at ($(tt.south)!0.85!(tr.north east)$) {N};
+  % training 1:0..1 running_details
+  \draw[plain] (tr.south west) -- (rd.north);
+  \node[card] at ($(tr.south west)!0.15!(rd.north)$) {1};
+  \node[card] at ($(tr.south west)!0.85!(rd.north)$) {0..1};
+  % training 1:N training_exercise
+  \draw[plain] (tr.south east) -- (te.north);
+  \node[card] at ($(tr.south east)!0.15!(te.north)$) {1};
+  \node[card] at ($(tr.south east)!0.85!(te.north)$) {N};
+  % exercise 1:N training_exercise
+  \draw[plain] (ex.south west) -- (te.north east);
+  \node[card] at ($(ex.south west)!0.12!(te.north east)$) {1};
+  \node[card] at ($(ex.south west)!0.88!(te.north east)$) {N};
+  % training_exercise 1:N exercise_set
+  \draw[plain] (te.east) -- (es.west);
+  \node[card] at ($(te.east)!0.2!(es.west)$) {1};
+  \node[card] at ($(te.east)!0.8!(es.west)$) {N};
+\end{tikzpicture}}
+\caption{Diagram związków encji (ERD). PK -- klucz główny, FK -- klucz obcy.}
+\label{fig:erd}
+\end{figure}
+
+\subsection{Relacje i więzy integralności}
+
+\begin{table}[H]
+\centering\small
+\begin{tabular}{@{}p{4.4cm}p{3.1cm}p{6.9cm}@{}}
+\toprule
+\textbf{Relacja} & \textbf{Krotność} & \textbf{Zachowanie przy usunięciu}\\
+\midrule
+\texttt{training\_type} $\to$ \texttt{training} & 1\,:\,N & rodzaj treningu nie może zostać usunięty, gdy istnieją treningi (brak kaskady)\\
+\texttt{user} $\to$ \texttt{training} & 1\,:\,N & \texttt{ON DELETE CASCADE}\\
+\texttt{user} $\to$ \texttt{exercise} & 1\,:\,N & \texttt{ON DELETE CASCADE} (własne ćwiczenia)\\
+\texttt{training} $\to$ \texttt{running\_details} & 1\,:\,0..1 & \texttt{ON DELETE CASCADE}; \texttt{UNIQUE(training\_id)} wymusza krotność 0..1\\
+\texttt{training} $\to$ \texttt{training\_exercise} & 1\,:\,N & \texttt{ON DELETE CASCADE}\\
+\texttt{exercise} $\to$ \texttt{training\_exercise} & 1\,:\,N & \texttt{ON DELETE RESTRICT} (nie można usunąć używanego ćwiczenia)\\
+\texttt{training\_exercise} $\to$ \texttt{exercise\_set} & 1\,:\,N & \texttt{ON DELETE CASCADE}\\
+\bottomrule
+\end{tabular}
+\caption{Relacje między tabelami oraz zachowanie kluczy obcych.}
+\end{table}
+
+Usunięcie treningu powoduje automatyczne usunięcie jego szczegółów biegowych, wszystkich
+przypisanych ćwiczeń i ich serii, co zapewnia spójność bazy danych. Dodatkowe ograniczenia:
+\begin{itemize}[nosep]
+  \item \texttt{CHECK (distance\_km > 0)} w tabeli \texttt{running\_details},
+  \item \texttt{CHECK (repetitions > 0)} oraz \texttt{CHECK (weight\_kg IS NULL OR weight\_kg > 0)} w \texttt{exercise\_set},
+  \item \texttt{UNIQUE (user\_id, name)} w tabeli \texttt{exercise} (brak powtórzeń nazw ćwiczeń użytkownika),
+  \item indeksy na kolumnach kluczy obcych oraz na \texttt{training\_date}, przyspieszające filtrowanie historii.
+\end{itemize}
+
+\subsection{Opis tabel}
+
+\begin{table}[H]
+\centering\footnotesize
+\begin{tabular}{@{}p{3.4cm}p{3.2cm}p{7.8cm}@{}}
+\toprule
+\textbf{Tabela} & \textbf{Kolumna / typ} & \textbf{Opis}\\
+\midrule
+\texttt{user} & \texttt{id} INT PK & identyfikator\\
+ & \texttt{username} VARCHAR(50) & unikalna nazwa użytkownika\\
+ & \texttt{password\_hash} VARCHAR(255) & sól i skrót hasła\\
+\midrule
+\texttt{training\_type} & \texttt{id} INT PK & identyfikator\\
+ & \texttt{name} VARCHAR(50) & \emph{Bieg} lub \emph{Siłowy} (słownik)\\
+\midrule
+\texttt{training} & \texttt{id} INT PK & identyfikator\\
+ & \texttt{user\_id} INT FK & właściciel treningu\\
+ & \texttt{training\_type\_id} INT FK & rodzaj treningu\\
+ & \texttt{training\_date} DATE & data treningu (wspólna dla całego treningu)\\
+ & \texttt{notes} TEXT & notatka\\
+\midrule
+\texttt{running\_details} & \texttt{training\_id} INT FK, UNIQUE & trening, którego dotyczą szczegóły\\
+ & \texttt{distance\_km} DECIMAL(6,2) & dystans w km\\
+ & \texttt{pace} VARCHAR(10) & tempo \texttt{m:ss} na km\\
+ & \texttt{average\_heart\_rate} INT & średnie tętno (opcjonalne)\\
+ & \texttt{run\_description} VARCHAR(255) & rodzaj biegu, np.\ \emph{long run}\\
+\midrule
+\texttt{exercise} & \texttt{name} VARCHAR(100) & nazwa ćwiczenia\\
+ & \texttt{muscle\_group} VARCHAR(50) & partia mięśniowa\\
+ & \texttt{uses\_weight} BOOLEAN & czy ćwiczenie używa obciążenia\\
+ & \texttt{user\_id} INT FK & autor ćwiczenia\\
+\midrule
+\texttt{training\_exercise} & \texttt{training\_id} INT FK & trening\\
+ & \texttt{exercise\_id} INT FK & ćwiczenie z katalogu\\
+ & \texttt{order\_no} INT & kolejność w treningu\\
+\midrule
+\texttt{exercise\_set} & \texttt{training\_exercise\_id} INT FK & ćwiczenie w treningu\\
+ & \texttt{set\_number} INT & numer serii\\
+ & \texttt{repetitions} INT & liczba powtórzeń\\
+ & \texttt{weight\_kg} DECIMAL(6,2) NULL & ciężar w kg (puste dla ćwiczeń bez obciążenia)\\
+\bottomrule
+\end{tabular}
+\caption{Najważniejsze kolumny (kolumny \texttt{id} pominięto, gdzie powtarzają się).}
+\end{table}
+
+\subsection{Zgodność z propozycją projektu i wprowadzone rozszerzenia}
+\label{sec:zmiany}
+
+Sześć tabel merytorycznych, ich kolumny oraz relacje zostały zachowane zgodnie z propozycją.
+Wprowadzono jedynie następujące, uzasadnione rozszerzenia:
+\begin{itemize}
+  \item \textbf{tabela \texttt{user}} oraz klucze \texttt{training.user\_id} i \texttt{exercise.user\_id} --
+        umożliwiają logowanie i prywatność danych; \texttt{exercise.user\_id} jest opcjonalne, co pozwala
+        na ćwiczenia współdzielone;
+  \item \textbf{kolumna \texttt{exercise.uses\_weight}} i dopuszczenie \texttt{NULL} w \texttt{exercise\_set.weight\_kg} --
+        obsługa ćwiczeń bez obciążenia, takich jak podciąganie;
+  \item ograniczenia \texttt{CHECK}, \texttt{UNIQUE} i indeksy wspierające walidację i wydajność.
+\end{itemize}
+
+\subsection{Schemat obiektów (warstwa ORM)}
+
+Tabele są odwzorowane klasami modeli SQLAlchemy. Związki są zrealizowane jako atrybuty
+\texttt{relationship} (z kaskadowym usuwaniem \texttt{cascade="all, delete-orphan"} dla
+kolekcji należących do treningu).
+
+\begin{figure}[H]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+  cls/.style={draw=black!70, fill=blue!5, rounded corners=1pt, font=\scriptsize, inner sep=3pt},
+  comp/.style={-{Diamond[open, length=3mm]}, thick, black!70},
+  assoc/.style={thick, black!70}]
+  \node[cls] (U) at (0,0) {\begin{tabular}{@{}l@{}}\textbf{User}\\\hline id, username, password\_hash\end{tabular}};
+  \node[cls] (TT) at (9,0) {\begin{tabular}{@{}l@{}}\textbf{TrainingType}\\\hline id, name\\ trainings: list[Training]\end{tabular}};
+  \node[cls] (T) at (4.5,-4) {\begin{tabular}{@{}l@{}}\textbf{Training}\\\hline id, user\_id, training\_date, notes\\ training\_type: TrainingType\\ running: RunningDetails | None\\ exercises: list[TrainingExercise]\end{tabular}};
+  \node[cls] (R) at (-0.5,-8) {\begin{tabular}{@{}l@{}}\textbf{RunningDetails}\\\hline distance\_km, pace\\ average\_heart\_rate\\ run\_description\\ training: Training\end{tabular}};
+  \node[cls] (TE) at (9.5,-8) {\begin{tabular}{@{}l@{}}\textbf{TrainingExercise}\\\hline order\_no\\ exercise: Exercise\\ sets: list[ExerciseSet]\end{tabular}};
+  \node[cls] (E) at (16,-4) {\begin{tabular}{@{}l@{}}\textbf{Exercise}\\\hline id, name, muscle\_group\\ uses\_weight, user\_id\end{tabular}};
+  \node[cls] (S) at (16,-8.6) {\begin{tabular}{@{}l@{}}\textbf{ExerciseSet}\\\hline set\_number\\ repetitions, weight\_kg\end{tabular}};
+
+  \draw[assoc] (U.south) -- (T.north west) node[midway, font=\scriptsize, above left] {owns};
+  \draw[assoc] (TT.south) -- (T.north east);
+  \draw[comp] (T.south west) -- (R.north);
+  \draw[comp] (T.south east) -- (TE.north);
+  \draw[assoc] (TE.north east) -- (E.south west);
+  \draw[comp] (TE.east) -- (S.west);
+\end{tikzpicture}}
+\caption{Obiekty modelu ORM i ich powiązania (romb -- kompozycja: obiekt zależny jest usuwany wraz z właścicielem).}
+\end{figure}
+
+\subsection{Przykład powiązanych obiektów}
+
+Poniższy diagram przedstawia konkretny trening siłowy zapisany w bazie oraz powiązane z nim
+obiekty. Usunięcie obiektu \texttt{Training} powoduje usunięcie wszystkich obiektów zaznaczonych
+linią ciągłą (kompozycja); obiekt katalogowy \texttt{Exercise} pozostaje w bazie.
+
+\begin{figure}[H]
+\centering
+\resizebox{0.95\textwidth}{!}{%
+\begin{tikzpicture}[
+  obj/.style={draw=black!70, fill=yellow!10, font=\scriptsize, inner sep=3pt, align=left},
+  comp/.style={-{Diamond[open, length=3mm]}, thick, black!70},
+  ref/.style={-{Latex[length=2mm]}, thick, dashed, black!60}]
+  \node[obj] (t) at (0,0) {\underline{\textbf{t1 : Training}}\\ training\_date = 2026-12-02\\ type = Siłowy};
+  \node[obj] (te1) at (6,1.3) {\underline{\textbf{te1 : TrainingExercise}}\\ order\_no = 1};
+  \node[obj] (te2) at (6,-1.9) {\underline{\textbf{te2 : TrainingExercise}}\\ order\_no = 2};
+  \node[obj] (e1) at (12.6,2.7) {\underline{\textbf{e1 : Exercise}}\\ name = Podciąganie\\ uses\_weight = false};
+  \node[obj] (e2) at (12.6,-3.3) {\underline{\textbf{e2 : Exercise}}\\ name = Przysiad\\ uses\_weight = true};
+  \node[obj] (s1) at (12.6,0.4) {\underline{\textbf{s1 : ExerciseSet}}\\ nr 1: 10 powt.\\ weight\_kg = NULL};
+  \node[obj] (s2) at (12.6,-1.2) {\underline{\textbf{s2 : ExerciseSet}}\\ nr 1: 5 powt., 100 kg};
+  \draw[comp] (t.east) -- (te1.west);
+  \draw[comp] (t.east) -- (te2.west);
+  \draw[ref] (te1.north east) -- (e1.west);
+  \draw[ref] (te2.south east) -- (e2.west);
+  \draw[comp] (te1.east) -- (s1.west);
+  \draw[comp] (te2.east) -- (s2.west);
+\end{tikzpicture}}
+\caption{Przykładowy graf obiektów jednego treningu (linia przerywana -- odwołanie do katalogu).}
+\end{figure}
+
+% ======================= 4. REALIZACJA =======================
+\section{Realizacja -- działanie aplikacji i zawartość bazy}
+
+W tym rozdziale zaprezentowano działanie aplikacji wraz z odpowiadającym im stanem bazy danych.
+Dane testowe obejmują dwa konta użytkowników, kilka ćwiczeń oraz treningi biegowe i siłowe.
+
+\subsection{Konto użytkownika}
+
+Po wejściu do aplikacji użytkownik niezalogowany jest przekierowywany na stronę logowania, na
+której może założyć konto lub zalogować się (rys.~\ref{fig:login}).
+
+\screen{01-logowanie.png}{Ekran logowania i rejestracji.}{fig:login}
+
+\subsection{Katalog ćwiczeń}
+
+Użytkownik może dodawać własne ćwiczenia, edytować je i usuwać. Przy dodawaniu wskazuje, czy
+ćwiczenie jest wykonywane z obciążeniem (np.\ przysiad), czy bez (np.\ podciąganie).
+
+\screen{02-cwiczenia.png}{Katalog własnych ćwiczeń z oznaczeniem ćwiczeń z obciążeniem.}{fig:cwiczenia}
+
+\subsection{Dodawanie treningów}
+
+\textbf{Trening biegowy} zawiera dystans, tempo, średnie tętno i opis rodzaju biegu.
+
+\screen{03-nowy-bieg.png}{Formularz dodawania treningu biegowego.}{fig:bieg}
+
+\textbf{Trening siłowy} składa się z listy ćwiczeń, a każde z nich z serii (powtórzenia i ciężar).
+Dla ćwiczenia bez obciążenia pole ciężaru nie jest wyświetlane.
+
+\screen{04-nowy-silowy.png}{Formularz dodawania treningu siłowego z ćwiczeniami i seriami.}{fig:silowy}
+
+\subsection{Walidacja danych}
+
+Niepoprawne dane (np.\ dystans równy zero, tempo w złym formacie, ciężar niedodatni) są
+odrzucane z czytelnym komunikatem, a zapis nie jest wykonywany.
+
+\screen{05-walidacja.png}{Komunikat walidacji przy niepoprawnych danych.}{fig:walidacja}
+
+\subsection{Historia, filtrowanie i szczegóły}
+
+Historia treningów jest wyświetlana w tabeli z możliwością sortowania. Można ją filtrować po
+zakresie dat i rodzaju aktywności.
+
+\screen{06-historia.png}{Historia treningów w formie tabeli.}{fig:historia}
+\screen{07-filtrowanie.png}{Filtrowanie historii według daty i rodzaju aktywności.}{fig:filtry}
+
+Kliknięcie w zapisany trening otwiera okno ze szczegółami przedstawionymi krok po kroku:
+dla biegu są to dystans, tempo, tętno i rodzaj biegu, a dla treningu siłowego kolejne ćwiczenia
+wraz z seriami.
+
+\screen{08-szczegoly.png}{Okno ze szczegółami treningu.}{fig:szczegoly}
+
+\subsection{Edycja i usuwanie}
+
+Edycja pozwala zmienić datę, dane biegu oraz dodawać, modyfikować i usuwać ćwiczenia i serie
+przypisane do treningu. Usunięcie treningu wymaga potwierdzenia i kasuje wszystkie powiązane dane.
+
+\screen{09-edycja.png}{Edycja zapisanego treningu.}{fig:edycja}
+\screen{10-usuwanie.png}{Potwierdzenie usunięcia treningu.}{fig:usuwanie}
+
+\subsection{Stan bazy danych}
+
+Poniższe zapytania pozwalają zweryfikować strukturę bazy i zapis danych. Zapytania wykonano
+w kliencie \texttt{mysql} połączonym z bazą aplikacji.
+
+\begin{lstlisting}[language=SQLx]
+SHOW TABLES;
+DESCRIBE training;
+SELECT * FROM training;
+SELECT * FROM running_details;
+SELECT * FROM training_exercise;
+SELECT * FROM exercise_set;
+\end{lstlisting}
+
+\screen{11-baza-tabele.png}{Lista tabel i struktura wybranych tabel (\texttt{SHOW TABLES}, \texttt{DESCRIBE}).}{fig:baza-tabele}
+\screen{12-baza-dane.png}{Dane zapisane w tabelach po dodaniu treningów.}{fig:baza-dane}
+
+Zapytanie łączące tabele pokazuje pełny przebieg treningu siłowego:
+
+\begin{lstlisting}[language=SQLx]
+SELECT t.training_date, e.name, s.set_number, s.repetitions, s.weight_kg
+FROM training t
+JOIN training_exercise te ON te.training_id = t.id
+JOIN exercise e           ON e.id = te.exercise_id
+JOIN exercise_set s       ON s.training_exercise_id = te.id
+ORDER BY t.training_date, te.order_no, s.set_number;
+\end{lstlisting}
+
+\screen{13-baza-join.png}{Wynik zapytania łączącego tabele treningu, ćwiczeń i serii.}{fig:baza-join}
+
+\subsubsection{Kaskadowe usuwanie}
+
+Po usunięciu treningu w aplikacji odpowiadające mu wiersze w tabelach \texttt{running\_details},
+\texttt{training\_exercise} i \texttt{exercise\_set} znikają automatycznie (rys.~\ref{fig:baza-kaskada}),
+natomiast wiersz w tabeli \texttt{exercise} pozostaje.
+
+\screen{14-baza-kaskada.png}{Stan tabel po usunięciu treningu -- dane powiązane zostały usunięte kaskadowo.}{fig:baza-kaskada}
+
+\subsection{REST API}
+
+Funkcjonalność CRUD jest dostępna także jako API z automatyczną dokumentacją interaktywną
+(OpenAPI), co ułatwia testowanie bez interfejsu graficznego.
+
+\screen{15-api-docs.png}{Interaktywna dokumentacja REST API.}{fig:api}
+
+\begin{table}[H]
+\centering\small
+\begin{tabular}{@{}llp{7.5cm}@{}}
+\toprule
+\textbf{Metoda} & \textbf{Ścieżka} & \textbf{Opis}\\
+\midrule
+POST & \texttt{/api/register} & rejestracja użytkownika\\
+GET & \texttt{/api/trainings} & lista treningów (filtry: \texttt{date\_from}, \texttt{date\_to}, \texttt{training\_type})\\
+POST & \texttt{/api/trainings} & dodanie treningu z ćwiczeniami i seriami\\
+GET / PUT / DELETE & \texttt{/api/trainings/\{id\}} & odczyt, edycja, usunięcie treningu\\
+GET / POST & \texttt{/api/exercises} & lista i dodawanie ćwiczeń\\
+PUT / DELETE & \texttt{/api/exercises/\{id\}} & edycja i usunięcie ćwiczenia\\
+\bottomrule
+\end{tabular}
+\caption{Wybrane endpointy REST API.}
+\end{table}
+
+% ======================= 5. WNIOSKI =======================
+\section{Dalsze możliwości rozwoju i wnioski}
+
+\subsection{Możliwości rozwoju}
+
+\begin{itemize}
+  \item statystyki i wykresy (tygodniowy dystans, progres ciężaru w czasie, rekordy życiowe);
+  \item eksport i import danych (CSV, pliki GPX z zegarków sportowych);
+  \item dodanie czasu trwania biegu i automatyczne wyliczanie tempa;
+  \item odrębna data lub godzina dla pojedynczego ćwiczenia oraz planowanie treningów;
+  \item cele treningowe, plany i przypomnienia;
+  \item uwierzytelnianie oparte na tokenach (JWT) oraz role użytkowników;
+  \item stronicowanie historii przy dużej liczbie wpisów;
+  \item predefiniowany katalog ćwiczeń współdzielony przez wszystkich użytkowników;
+  \item testy automatyczne, ciągła integracja oraz wdrożenie w chmurze (kontener aplikacji i zarządzana baza MySQL).
+\end{itemize}
+
+\subsection{Wnioski}
+
+Zrealizowano aplikację, która spełnia wszystkie założenia propozycji projektu: działa na
+relacyjnej bazie MySQL zawierającej sześć tabel merytorycznych, zapewnia pełny zakres operacji
+CRUD, filtrowanie historii, walidację danych oraz spójność dzięki kluczom obcym i kaskadowemu
+usuwaniu. Podział danych na tabelę wspólną (\texttt{training}) oraz tabele szczegółowe
+(\texttt{running\_details}, \texttt{training\_exercise}, \texttt{exercise\_set}) pozwolił uniknąć
+redundancji i łatwo obsłużyć dwa rodzaje aktywności. Zastosowanie migracji Alembic uczyniło
+zmiany schematu powtarzalnymi, co potwierdziło dodanie obsługi ćwiczeń bez obciążenia już po
+utworzeniu bazy. Warstwowa architektura, w której logika biznesowa jest oddzielona od interfejsu
+i API, umożliwia rozbudowę aplikacji bez ingerencji w istniejące moduły.
+
+\end{document}
