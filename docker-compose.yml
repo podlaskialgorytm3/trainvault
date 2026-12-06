@@ -1,0 +1,24 @@
+services:
+  db:
+    image: mysql:8.0
+    environment:
+      MYSQL_DATABASE: trainvault
+      MYSQL_USER: trainvault
+      MYSQL_PASSWORD: trainvault
+      MYSQL_ROOT_PASSWORD: root
+    ports: ['3306:3306']
+    volumes: [dbdata:/var/lib/mysql]
+    healthcheck:
+      test: ['CMD', 'mysqladmin', 'ping', '-h', 'localhost', '-uroot', '-proot']
+      interval: 5s
+      retries: 20
+  app:
+    build: .
+    environment:
+      DATABASE_URL: mysql+pymysql://trainvault:trainvault@db:3306/trainvault
+      SECRET_KEY: zmien-mnie
+    ports: ['8080:8080']
+    depends_on:
+      db: {condition: service_healthy}
+volumes:
+  dbdata:
