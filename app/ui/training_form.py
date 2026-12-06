@@ -57,6 +57,12 @@ def training_form(tid: int | None):
         ui.notify("Zapisano", type="positive")
         ui.navigate.to("/")
 
+    def pick_exercise(e, value):
+        # wywoływane tylko przez użytkownika (wartość początkowa nie odpala on_change)
+        if e["exercise_id"] != value:
+            e["exercise_id"] = value
+            body.refresh()
+
     @ui.refreshable
     def body():
         if state["type"] == s.RUN:
@@ -69,8 +75,8 @@ def training_form(tid: int | None):
             for i, e in enumerate(state["exercises"]):
                 with ui.card().classes("w-full"):
                     with ui.row().classes("items-center w-full"):
-                        ui.select(ex_options, label=f"Ćwiczenie {i + 1}",
-                                  on_change=lambda _: body.refresh()).bind_value(e, "exercise_id").classes("w-72")
+                        ui.select(ex_options, label=f"Ćwiczenie {i + 1}", value=e["exercise_id"],
+                                  on_change=lambda ev, e=e: pick_exercise(e, ev.value)).classes("w-72")
                         ui.button(icon="delete", color="negative",
                                   on_click=lambda i=i: (state["exercises"].pop(i), body.refresh())).props("flat")
                     for j, x in enumerate(e["sets"]):
