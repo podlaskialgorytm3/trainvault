@@ -22,12 +22,44 @@ def summary(t: dict) -> str:
         for e in t["exercises"])
 
 
+def show_details(t: dict, on_edit) -> None:
+    """Okno z opisem treningu krok po kroku."""
+    with ui.dialog() as d, ui.card().classes("w-[34rem] max-w-full"):
+        ui.label(f"{t['training_type']} – {t['training_date']}").classes("text-xl font-bold")
+        if t["running"]:
+            r = t["running"]
+            ui.label("Szczegóły biegu").classes("text-subtitle1 mt-2")
+            ui.markdown(
+                f"- **Dystans:** {r['distance_km']:g} km\n"
+                f"- **Tempo:** {r['pace']} min/km\n"
+                f"- **Średnie tętno:** {str(r['average_heart_rate']) + ' bpm' if r['average_heart_rate'] else 'brak'}\n"
+                f"- **Rodzaj biegu:** {r['run_description'] or 'brak'}")
+        else:
+            ui.label("Przebieg treningu").classes("text-subtitle1 mt-2")
+            for i, e in enumerate(t["exercises"], 1):
+                ui.label(f"{i}. {e['name']}").classes("font-bold mt-2")
+                for x in e["sets"]:
+                    kg = f" × {x['weight_kg']:g} kg" if x["weight_kg"] is not None else ""
+                    ui.label(f"Seria {x['set_number']}: {x['repetitions']} powt.{kg}").classes("ml-4")
+        if t["notes"]:
+            ui.separator()
+            ui.label("Notatki").classes("text-subtitle1")
+            ui.label(t["notes"])
+        with ui.row().classes("mt-4"):
+            ui.button("Edytuj", icon="edit", on_click=lambda: on_edit(t["id"]))
+            ui.button("Zamknij", on_click=d.close).props("flat")
+    d.open()
+
+
 @ui.page("/")
 def index_page():
     if not layout("Historia treningów"):
         return
 
+    full: dict[int, dict] = {}
+
     def load():
+        full.clear()
         with SessionLocal() as db:
             ts = s.list_trainings(
                 db, uid(),
@@ -37,6 +69,7 @@ def index_page():
             rows = []
             for t in ts:
                 o = s.training_out(t)
+                full[o["id"]] = o
                 rows.append({"id": o["id"], "date": o["training_date"],
                              "type": o["training_type"], "details": summary(o), "notes": o["notes"] or ""})
         table.rows = rows
@@ -78,9 +111,12 @@ def index_page():
     table = ui.table(columns=cols, rows=[], row_key="id").classes("m-4")
     table.add_slot("body-cell-actions", """
         <q-td :props="props">
-          <q-btn flat dense icon="edit" @click="$parent.$emit('edit', props.row)" />
-          <q-btn flat dense color="negative" icon="delete" @click="$parent.$emit('del', props.row)" />
+          <q-btn flat dense icon="edit" @click.stop="$parent.$emit('edit', props.row)" />
+          <q-btn flat dense color="negative" icon="delete" @click.stop="$parent.$emit('del', props.row)" />
         </q-td>""")
+    table.props("flat bordered").classes("cursor-pointer")
+    table.on("rowClick", lambda e: show_details(full[e.args[1]["id"]],
+                                                lambda i: ui.navigate.to(f"/training/{i}/edit")))
     table.on("edit", lambda e: ui.navigate.to(f"/training/{e.args['id']}/edit"))
     table.on("del", lambda e: confirm_delete(e.args["id"]))
     load()
