@@ -51,7 +51,7 @@
   sensitive=false
 }
 
-% --- Makra do wstawiania zrzutów ekranu ---
+% Makra do wstawiania zrzutów ekranu
 \newcommand{\uiscreen}[4][0.40\textheight]{%
   \begin{figure}[H]\centering
   {\setlength{\fboxsep}{0pt}\setlength{\fboxrule}{0.45pt}%
@@ -66,7 +66,7 @@
   \caption{#3}\label{#4}
   \end{figure}}
 
-% --- Style diagramów TikZ ---
+% Style diagramów TikZ
 \tikzset{
   ent/.style={
     draw=black!75, line width=0.6pt, fill=white, rounded corners=2pt,
@@ -96,7 +96,7 @@
   \vspace{0.9cm}
   {\large\textbf{Autor:} Michał Kozak 337572\par}
   \vfill
-  {\large Rok akademicki 2026/2027\par}
+  {\large 07.12.2026\par}
 \end{titlepage}
 
 \tableofcontents
@@ -125,7 +125,7 @@ Wszystkie operacje udostępniono w spójny sposób poprzez graficzny interfejs p
 oraz programistyczny interfejs REST API. Kompletny wykaz zrealizowanych operacji przedstawia
 tabela~\ref{tab:operacje}.
 
-\begin{table}[htbp]
+\begin{table}[H]
 \centering\small
 \begin{tabular}{@{}L{3.9cm}L{11.1cm}@{}}
 \toprule
@@ -164,7 +164,7 @@ kody HTTP \texttt{400}/\texttt{422} w API) oraz bezpośrednio w silniku MySQL po
 \texttt{CHECK}, \texttt{NOT NULL}, \texttt{UNIQUE} i klucze obce. Zestawienie reguł prezentuje
 tabela~\ref{tab:walidacja}.
 
-\begin{table}[htbp]
+\begin{table}[H]
 \centering\small
 \begin{tabular}{@{}L{4.3cm}L{10.7cm}@{}}
 \toprule
@@ -172,13 +172,13 @@ tabela~\ref{tab:walidacja}.
 \midrule
 Dystans biegu (\texttt{distance\_km}) & Liczba zmiennoprzecinkowa ściśle dodatnia ($> 0$, maks.\ $1000\text{ km}$); więz bazodanowy \texttt{ck\_run\_distance\_pos}.\\
 Tempo biegu (\texttt{pace}) & Wyrażenie regularne \verb|^\d{1,2}:[0-5]\d$| wymuszające format \texttt{m:ss} (np.\ \texttt{5:15}).\\
-Średnie tętno (\texttt{average\_heart\_rate}) & Pole opcjonalne; po podaniu liczba całkowita z przedziału $30$--$250\text{ bpm}$.\\
+Średnie tętno (\texttt{average\_heart\_rate}) & Pole opcjonalne; po podaniu liczba całkowita z przedziału 30-250 bpm.\\
 Liczba powtórzeń (\texttt{repetitions}) & Liczba całkowita ściśle dodatnia ($> 0$, maks.\ $1000$); więz \texttt{ck\_set\_reps\_pos}.\\
 Ciężar serii (\texttt{weight\_kg}) & Wymagany i ściśle dodatni ($> 0\text{ kg}$) dla ćwiczeń z flagą \texttt{uses\_weight = true}; automatycznie ustawiany na \texttt{NULL} dla ćwiczeń bez obciążenia; więz \texttt{ck\_set\_weight\_pos}.\\
 Spójność treningu biegowego & Wymaga obiektu szczegółów biegu (\texttt{running}); odrzuca niepustą listę ćwiczeń siłowych.\\
 Spójność treningu siłowego & Wymaga co najmniej jednego ćwiczenia i co najmniej jednej serii w każdym ćwiczeniu; odrzuca dane biegowe.\\
 Katalog ćwiczeń (\texttt{exercise}) & Niepusta nazwa unikalna w obrębie konta użytkownika (\texttt{uq\_exercise\_user\_name}); blokada zmiany trybu obciążenia, gdy ćwiczenie występuje już w zapisanych treningach.\\
-Konto użytkownika (\texttt{user}) & Unikalny login o długości $3$--$50$ znaków oraz hasło o długości co najmniej $6$ znaków.\\
+Konto użytkownika (\texttt{user}) & Unikalny login o długości 3-50 znaków oraz hasło o długości co najmniej 6 znaków.\\
 \bottomrule
 \end{tabular}
 \caption{Reguły walidacji danych w warstwie aplikacji i bazy danych.}
@@ -194,7 +194,7 @@ Stos technologiczny dobrano zgodnie z założeniami propozycji projektu, preferu
 zapewniające czytelne odwzorowanie relacyjnego modelu danych, automatyczną dokumentację API
 oraz prostotę wdrożenia w jednym procesie serwerowym (tabela~\ref{tab:tech}).
 
-\begin{table}[htbp]
+\begin{table}[H]
 \centering\small
 \begin{tabular}{@{}L{3.6cm}L{11.4cm}@{}}
 \toprule
@@ -218,103 +218,11 @@ Docker & Konteneryzacja serwera MySQL 8.0 oraz całej aplikacji (\texttt{Dockerf
 \subsection{Architektura warstwowa i przepływ żądań}
 
 System zaprojektowano w architekturze wielowarstwowej z wyraźnym rozdzieleniem warstwy
-prezentacji od logiki domenowej i dostępu do danych (rys.~\ref{fig:arch}). Zarówno widoki
+prezentacji od logiki domenowej i dostępu do danych. Zarówno widoki
 interfejsu NiceGUI, jak i routery REST API delegują wszystkie operacje do wspólnej warstwy
 serwisowej (\texttt{app/services/}). Dzięki temu reguły biznesowe, weryfikacja właściciela
 rekordu oraz obsługa transakcji są zdefiniowane w jednym miejscu i działają identycznie
 niezależnie od kanału wywołania.
-
-\begin{figure}[H]
-\centering
-\resizebox{0.96\textwidth}{!}{%
-\begin{tikzpicture}[
-  box/.style={
-    draw=black!75, line width=0.6pt, rounded corners=3pt,
-    minimum height=10.5mm, align=center, font=\small, fill=blue!5, inner xsep=6pt
-  },
-  arr/.style={-{Latex[length=2.4mm,width=1.8mm]}, line width=0.7pt, black!75},
-  lbl/.style={font=\scriptsize, text=black!75}
-]
-  % Poziom klienta
-  \node[box, fill=gray!10, minimum width=11.6cm] (client) at (0, 0)
-    {Przeglądarka internetowa / klient HTTP (\texttt{curl}, Swagger UI)};
-
-  % Warstwa wejściowa
-  \node[box, minimum width=5.3cm] (ui)  at (-3.15, -1.85) {Warstwa prezentacji\\(NiceGUI -- formularze i tabele)};
-  \node[box, minimum width=5.3cm] (api) at ( 3.15, -1.85) {Warstwa REST API\\(FastAPI -- endpointy JSON)};
-
-  % Warstwa serwisowa
-  \node[box, minimum width=11.6cm, fill=blue!9] (srv) at (0, -3.7)
-    {Warstwa serwisowa (\texttt{services}: uwierzytelnianie, uprawnienia, operacje CRUD)};
-
-  % Walidacja i ORM
-  \node[box, minimum width=5.3cm, fill=orange!8] (sch) at (-3.15, -5.55)
-    {Schematy walidacji\\(Pydantic v2)};
-  \node[box, minimum width=5.3cm, fill=orange!8] (orm) at ( 3.15, -5.55)
-    {Warstwa mapowania ORM\\(SQLAlchemy 2.0 + sesje)};
-
-  % Baza danych i migracje
-  \node[box, minimum width=7.6cm, fill=green!10] (db) at (-2.0, -7.55)
-    {Relacyjna baza danych MySQL 8.0\\(silnik InnoDB, klucze obce, więzy \texttt{CHECK})};
-  \node[box, minimum width=3.1cm, fill=purple!7] (alm) at (4.25, -7.55)
-    {Alembic\\(migracje DDL)};
-
-  % Strzałki pionowe bez przecięć
-  \draw[arr] (client.south -| ui.north)  -- node[lbl, left=2pt]  {WebSocket / HTTP} (ui.north);
-  \draw[arr] (client.south -| api.north) -- node[lbl, right=2pt] {HTTP + JSON}      (api.north);
-  \draw[arr] (ui.south)  -- (srv.north -| ui.south);
-  \draw[arr] (api.south) -- (srv.north -| api.south);
-  \draw[arr] (srv.south -| sch.north) -- node[lbl, left=2pt]  {walidacja DTO} (sch.north);
-  \draw[arr] (srv.south -| orm.north) -- node[lbl, right=2pt] {operacje na encjach} (orm.north);
-  \draw[arr] ([xshift=-15mm]orm.south) -- node[lbl, right=2pt] {SQL (PyMySQL)} ([xshift=-15mm]orm.south |- db.north);
-  \draw[arr] (alm.west) -- node[lbl, above=1pt] {DDL} (db.east);
-\end{tikzpicture}}
-\caption{Architektura warstwowa aplikacji oraz kierunek przepływu wywołań.}
-\label{fig:arch}
-\end{figure}
-
-\subsection{Organizacja modułów projektu}
-
-Kod źródłowy podzielono na pakiety odpowiadające poszczególnym warstwom architektonicznym:
-
-\begin{lstlisting}
-app/
-  main.py        - punkt wejścia łączący instancję FastAPI oraz NiceGUI
-  db.py          - konfiguracja silnika SQLAlchemy, fabryka SessionLocal
-  constants.py   - stałe domenowe (nazwy typów treningu, wzorzec tempa)
-  models/        - klasy encji ORM (user.py, training.py, exercise.py)
-  schemas/       - modele Pydantic (user.py, training.py, exercise.py)
-  services/      - logika CRUD (auth.py, trainings.py, exercises.py, serializers.py)
-  api/           - routery REST (deps.py, auth.py, trainings.py, exercises.py)
-  ui/            - widoki NiceGUI (login, history, training_form, exercises)
-alembic/
-  env.py         - środowisko migracji powiązane z metadanymi ORM
-  versions/      - skrypty migracji (0001_initial, 0002_exercise_uses_weight)
-\end{lstlisting}
-
-\subsection{Zarządzanie sesjami, transakcjami i migracjami schematu}
-
-Każde żądanie API oraz każda akcja użytkownika w interfejsie graficznym operuje na krótkotrwałej
-sesji tworzonej przez fabrykę \texttt{SessionLocal} (\texttt{expire\_on\_commit=False}, z opcją
-\texttt{pool\_pre\_ping=True} weryfikującą żywotność połączenia z serwerem MySQL). W warstwie
-REST API cykl życia transakcji realizuje generator zależności \texttt{get\_db()}: pomyślne
-zakończenie obsługi żądania zatwierdza transakcję (\texttt{db.commit()}), natomiast wystąpienie
-wyjątku powoduje wycofanie wszystkich zmian (\texttt{db.rollback()}) i zwolnienie połączenia do
-puli (\texttt{db.close()}). Dzięki temu złożony zapis treningu siłowego obejmujący wiersz w
-\texttt{training}, wiele wierszy w \texttt{training\_exercise} oraz serie w \texttt{exercise\_set}
-jest wykonywany atomowo — błąd walidacji którejkolwiek serii nie pozostawia w bazie częściowo
-zapisanego treningu.
-
- Ewolucja schematu bazy danych jest w pełni kontrolowana przez narzędzie Alembic:
-\begin{itemize}[nosep]
-  \item migracja \texttt{0001\_initial} tworzy komplet tabel, indeksów, ograniczeń \texttt{CHECK}
-        i kluczy obcych oraz inicjalizuje słownik \texttt{training\_type} wartościami \emph{Bieg}
-        oraz \emph{Siłowy};
-  \item migracja \texttt{0002\_exercise\_uses\_weight} rozszerza tabelę \texttt{exercise} o
-        kolumnę \texttt{uses\_weight} (domyślnie \texttt{TRUE}) oraz modyfikuje kolumnę
-        \texttt{exercise\_set.weight\_kg} na dopuszczającą \texttt{NULL}, aktualizując więz
-        \texttt{ck\_set\_weight\_pos}.
-\end{itemize}
 
 \subsection{Uwierzytelnianie, autoryzacja i bezpieczeństwo danych}
 
@@ -336,16 +244,16 @@ Rdzeń systemu stanowi relacyjna baza danych zaprojektowana w trzeciej postaci n
 Zgodnie ze specyfikacją projektu wyodrębniono sześć tabel merytorycznych dziedzinowych oraz
 siódmą tabelę użytkowników:
 \begin{enumerate}[nosep]
-  \item \texttt{training\_type} -- słownik rodzajów aktywności (\emph{Bieg}, \emph{Siłowy});
-  \item \texttt{training} -- encja nadrzędna przechowująca atrybuty wspólne każdej jednostki
+  \item \texttt{training\_type} - słownik rodzajów aktywności (\emph{Bieg}, \emph{Siłowy});
+  \item \texttt{training} - encja nadrzędna przechowująca atrybuty wspólne każdej jednostki
         treningowej (właściciela, rodzaj aktywności, datę treningu oraz notatki);
-  \item \texttt{running\_details} -- szczegóły specyficzne wyłącznie dla treningu biegowego;
-  \item \texttt{exercise} -- słownik ćwiczeń siłowych z przypisaniem partii mięśniowej i trybu obciążenia;
-  \item \texttt{training\_exercise} -- encja asocjacyjna łącząca trening siłowy z wykonywanymi
+  \item \texttt{running\_details} - szczegóły specyficzne wyłącznie dla treningu biegowego;
+  \item \texttt{exercise} - słownik ćwiczeń siłowych z przypisaniem partii mięśniowej i trybu obciążenia;
+  \item \texttt{training\_exercise} - encja asocjacyjna łącząca trening siłowy z wykonywanymi
         w jego ramach ćwiczeniami z katalogu wraz z ich kolejnością;
-  \item \texttt{exercise\_set} -- poszczególne serie robocze przypisane do konkretnego wystąpienia
+  \item \texttt{exercise\_set} - poszczególne serie robocze przypisane do konkretnego wystąpienia
         ćwiczenia w treningu;
-  \item \texttt{user} -- tabela kont użytkowników zapewniająca wielodostępność dziennika.
+  \item \texttt{user} - tabela kont użytkowników zapewniająca wielodostępność dziennika.
 \end{enumerate}
 
 Takie rozbicie zapobiega występowaniu nadmiarowych kolumn pustych (\texttt{NULL}) w tabeli
@@ -360,7 +268,7 @@ Pełny schemat relacyjny bazy danych wraz z kluczami głównymi (\texttt{PK}), k
 (\texttt{FK}), więzami unikalności (\texttt{UQ}) oraz krotnościami związków przedstawia
 rysunek~\ref{fig:erd}.
 
-\begin{figure}[htbp]
+\begin{figure}[H]
 \centering
 \resizebox{\textwidth}{!}{%
 \begin{tikzpicture}
@@ -457,19 +365,19 @@ Kluczowym aspektem projektu było skonfigurowanie akcji referencyjnych kluczy ob
 silnik MySQL samodzielnie gwarantował spójność danych przy operacjach usuwania
 (tabela~\ref{tab:relacje}).
 
-\begin{table}[htbp]
+\begin{table}[H]
 \centering\small
 \begin{tabular}{@{}L{4.6cm}L{2.2cm}L{8.2cm}@{}}
 \toprule
 \textbf{Związek (rodzic $\to$ dziecko)} & \textbf{Krotność} & \textbf{Reguła klucza obcego i uzasadnienie}\\
 \midrule
-\texttt{training\_type} $\to$ \texttt{training} & $1 : 0..N$ & \texttt{RESTRICT} (domyślne) -- uniemożliwia usunięcie pozycji słownikowej rodzaju aktywności przypisanej do istniejących treningów.\\
-\texttt{user} $\to$ \texttt{training} & $1 : 0..N$ & \texttt{ON DELETE CASCADE} -- usunięcie konta użytkownika usuwa wszystkie jego treningi.\\
-\texttt{user} $\to$ \texttt{exercise} & $1 : 0..N$ & \texttt{ON DELETE CASCADE} -- usunięcie konta usuwa zdefiniowane przez nie ćwiczenia własne.\\
-\texttt{training} $\to$ \texttt{running\_details} & $1 : 0..1$ & \texttt{ON DELETE CASCADE} oraz \texttt{UNIQUE(training\_id)} -- wymusza co najwyżej jeden rekord szczegółów biegowych na trening i usuwa go wraz z treningiem.\\
-\texttt{training} $\to$ \texttt{training\_exercise} & $1 : 0..N$ & \texttt{ON DELETE CASCADE} -- usunięcie treningu automatycznie usuwa przypisane do niego pozycje ćwiczeń.\\
-\texttt{exercise} $\to$ \texttt{training\_exercise} & $1 : 0..N$ & \texttt{ON DELETE RESTRICT} -- chroni historię treningową przed utratą odniesienia do ćwiczenia użytego w przeszłości.\\
-\texttt{training\_exercise} $\to$ \texttt{exercise\_set} & $1 : 1..N$ & \texttt{ON DELETE CASCADE} -- kaskadowo usuwa wszystkie serie po usunięciu ćwiczenia z treningu lub samego treningu.\\
+\texttt{training\_type} $\to$ \texttt{training} & $1 : 0..N$ & \texttt{RESTRICT} (domyślne) - uniemożliwia usunięcie pozycji słownikowej rodzaju aktywności przypisanej do istniejących treningów.\\
+\texttt{user} $\to$ \texttt{training} & $1 : 0..N$ & \texttt{ON DELETE CASCADE} - usunięcie konta użytkownika usuwa wszystkie jego treningi.\\
+\texttt{user} $\to$ \texttt{exercise} & $1 : 0..N$ & \texttt{ON DELETE CASCADE} - usunięcie konta usuwa zdefiniowane przez nie ćwiczenia własne.\\
+\texttt{training} $\to$ \texttt{running\_details} & $1 : 0..1$ & \texttt{ON DELETE CASCADE} oraz \texttt{UNIQUE(training\_id)} - wymusza co najwyżej jeden rekord szczegółów biegowych na trening i usuwa go wraz z treningiem.\\
+\texttt{training} $\to$ \texttt{training\_exercise} & $1 : 0..N$ & \texttt{ON DELETE CASCADE} - usunięcie treningu automatycznie usuwa przypisane do niego pozycje ćwiczeń.\\
+\texttt{exercise} $\to$ \texttt{training\_exercise} & $1 : 0..N$ & \texttt{ON DELETE RESTRICT} - chroni historię treningową przed utratą odniesienia do ćwiczenia użytego w przeszłości.\\
+\texttt{training\_exercise} $\to$ \texttt{exercise\_set} & $1 : 1..N$ & \texttt{ON DELETE CASCADE} - kaskadowo usuwa wszystkie serie po usunięciu ćwiczenia z treningu lub samego treningu.\\
 \bottomrule
 \end{tabular}
 \caption{Zestawienie relacji oraz reguł integralności referencyjnej w bazie MySQL.}
@@ -488,12 +396,7 @@ Oprócz kluczy obcych zdefiniowano więzy domenowe i indeksy wydajnościowe:
         \texttt{training\_exercise(training\_id)} oraz \texttt{exercise\_set(training\_exercise\_id)}.
 \end{itemize}
 
-\subsection{Słownik danych tabel}
-
-Szczegółową specyfikację wszystkich kolumn zaimplementowanego schematu przedstawia
-tabela~\ref{tab:slownik}.
-
-\begin{table}[htbp]
+\begin{table}[H]
 \centering\footnotesize
 \begin{tabular}{@{}L{3.1cm}L{4.0cm}L{1.4cm}L{6.1cm}@{}}
 \toprule
@@ -541,38 +444,17 @@ tabela~\ref{tab:slownik}.
 \label{tab:slownik}
 \end{table}
 
-\subsection{Zgodność z propozycją projektu i uzasadnienie rozszerzeń}
-\label{sec:zmiany}
-
-Zaimplementowany model bazy danych zachowuje w 100\% układ sześciu tabel merytorycznych, nazwy
-wszystkich zaproponowanych kolumn oraz krotności relacji opisane we wstępnej propozycji projektu.
-W trakcie realizacji wprowadzono dwa celowe, nieinwazyjne rozszerzenia:
-\begin{enumerate}[nosep]
-  \item \textbf{Obsługa wielu użytkowników (tabela \texttt{user} oraz klucze \texttt{user\_id}):}
-        dodanie prostej tabeli kont oraz powiązanie z nią tabel \texttt{training} i
-        \texttt{exercise} umożliwiło bezpieczne hostowanie aplikacji w sieci, przy zachowaniu
-        pełnej prywatności dzienników poszczególnych osób. Kolumna \texttt{exercise.user\_id}
-        dopuszcza wartość \texttt{NULL}, dzięki czemu model wspiera zarówno prywatne ćwiczenia
-        użytkownika, jak i ewentualne ćwiczenia predefiniowane.
-  \item \textbf{Ćwiczenia z masą własnego ciała (\texttt{exercise.uses\_weight} oraz \texttt{weight\_kg NULL}):}
-        w praktyce treningu siłowego istotną grupę stanowią ćwiczenia kalisteniczne (np.\
-        podciąganie na drążku, pompki na poręczach), w których rejestruje się wyłącznie liczbę
-        powtórzeń. Dodanie flagi \texttt{uses\_weight} (wdrożone osobną migracją Alembic
-        \texttt{0002}) pozwoliło dynamicznie ukrywać pole ciężaru w interfejsie i przechowywać
-        w bazie semantycznie poprawną wartość \texttt{NULL} zamiast sztucznego wpisu \texttt{0 kg}.
-\end{enumerate}
-
 \subsection{Schemat klas warstwy ORM i odwzorowanie relacji}
 
 W warstwie aplikacyjnej tabele relacyjne odwzorowano na klasy modelu obiektowego SQLAlchemy 2.0
 (rys.~\ref{fig:orm}). Relacje o charakterze kompozycji (gdzie czas życia obiektu podrzędnego jest
 ściśle związany z agregatem \texttt{Training}) skonfigurowano z parametrami
 \texttt{cascade=\textquotedbl{}all, delete-orphan\textquotedbl{}} oraz \texttt{passive\_deletes=True}. Dzięki temu zarówno
-podmiana listy ćwiczeń podczas edycji treningu w pamięci ORM (usuwanie tzw.\ sierot -- \emph{orphans}),
+podmiana listy ćwiczeń podczas edycji treningu w pamięci ORM (usuwanie tzw.\ sierot - \emph{orphans}),
 jak i bezpośrednie usunięcie obiektu \texttt{Training} współpracują z natywnym mechanizmem
 \texttt{ON DELETE CASCADE} bazy MySQL.
 
-\begin{figure}[htbp]
+\begin{figure}[H]
 \centering
 \resizebox{\textwidth}{!}{%
 \begin{tikzpicture}[
@@ -659,39 +541,17 @@ jak i bezpośrednie usunięcie obiektu \texttt{Training} współpracują z natyw
 \label{fig:orm}
 \end{figure}
 
-Kluczowy fragment deklaracji agregatu \texttt{Training} oraz jego kolekcji zależnych (plik
-\path{app/models/training.py}) przedstawiono poniżej:
-
-\begin{lstlisting}[language=Python]
-class Training(Base):
-    __tablename__ = "training"
-    id: Mapped[int] = mapped_column(primary_key=True)
-    user_id: Mapped[int] = mapped_column(ForeignKey("user.id", ondelete="CASCADE"), index=True)
-    training_type_id: Mapped[int] = mapped_column(ForeignKey("training_type.id"))
-    training_date: Mapped[date] = mapped_column(Date, index=True)
-    notes: Mapped[str | None] = mapped_column(Text)
-
-    training_type: Mapped[TrainingType] = relationship(back_populates="trainings")
-    running: Mapped["RunningDetails | None"] = relationship(
-        back_populates="training", uselist=False,
-        cascade="all, delete-orphan", passive_deletes=True
-    )
-    exercises: Mapped[list["TrainingExercise"]] = relationship(
-        back_populates="training", cascade="all, delete-orphan",
-        passive_deletes=True, order_by="TrainingExercise.order_no",
-    )
-\end{lstlisting}
 
 \subsection{Graf powiązanych obiektów i cykl życia encji}
 
 Rysunek~\ref{fig:obj} ilustruje konkretny graf powiązanych obiektów utworzonych w pamięci ORM i
 zapisanych w bazie dla rzeczywistego treningu siłowego z dnia \texttt{2026-12-03} (widocznego w
 dalszej części sprawozdania na zrzutach ekranu). Diagram uwidacznia różnicę pomiędzy obiektami
-składowymi kompozycji (linie ciągłe z rombem -- usuwane kaskadowo wraz z obiektem \texttt{t5}) a
-współdzielonymi obiektami słownikowymi \texttt{Exercise} (linie przerywane -- chronione więzem
+składowymi kompozycji (linie ciągłe z rombem - usuwane kaskadowo wraz z obiektem \texttt{t5}) a
+współdzielonymi obiektami słownikowymi \texttt{Exercise} (linie przerywane - chronione więzem
 \texttt{RESTRICT}).
 
-\begin{figure}[htbp]
+\begin{figure}[H]
 \centering
 \resizebox{\textwidth}{!}{%
 \begin{tikzpicture}[
@@ -746,12 +606,12 @@ współdzielonymi obiektami słownikowymi \texttt{Exercise} (linie przerywane --
   \draw[comp] ([yshift=2mm]te2.east) -- (s2.west);
   \draw[ref]  ([yshift=-3mm]te2.east) -- ++(0.6,0) |- (e2.west);
 \end{tikzpicture}}
-\caption{Graf powiązanych obiektów dla treningu siłowego z ćwiczeniem sztangowym oraz kalistenicznym (kolor żółty -- obiekty zależne od treningu; kolor zielony -- obiekty katalogowe).}
+\caption{Graf powiązanych obiektów dla treningu siłowego z ćwiczeniem sztangowym oraz kalistenicznym (kolor żółty - obiekty zależne od treningu; kolor zielony - obiekty katalogowe).}
 \label{fig:obj}
 \end{figure}
 
 % ======================= 4. REALIZACJA =======================
-\section{Realizacja -- działanie aplikacji i zawartość bazy danych}
+\section{Realizacja - działanie aplikacji i zawartość bazy danych}
 
 W niniejszym rozdziale udokumentowano działanie zaimplementowanej aplikacji współpracującej z
 serwerem MySQL 8.0. Scenariusz testowy obejmuje dwa niezależne konta użytkowników

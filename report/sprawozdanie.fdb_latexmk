@@ -1,5 +1,5 @@
 # Fdb version 3
-["pdflatex"] 1796599429 "sprawozdanie.tex" "sprawozdanie.pdf" "sprawozdanie" 1796599430
+["pdflatex"] 1796600530 "sprawozdanie.tex" "sprawozdanie.pdf" "sprawozdanie" 1796600531
   "/etc/texmf/web2c/texmf.cnf" 1796597617 475 c0e671620eb5563b2130f56340a5fde8 ""
   "/usr/share/texlive/texmf-dist/fonts/map/fontname/texfonts.map" 1577235249 3524 cb3e574dea2d1052e39280babc910dc8 ""
   "/usr/share/texlive/texmf-dist/fonts/tfm/jknappen/ec/ecrm1200.tfm" 1136768653 3584 f80ddd985bd00e29e9a6047ebd9d4781 ""
@@ -222,10 +222,10 @@
   "screenshots/13-baza-join.png" 1796598804 230130 d5896bd5a7933e10c7c2173094a49735 ""
   "screenshots/14-baza-kaskada.png" 1796598808 219550 6e9a3f746d7dad2fd3d530efd4e5c86a ""
   "screenshots/15-api-docs.png" 1796598867 250929 263158ced1057607d4c910dc9035337d ""
-  "sprawozdanie.aux" 1796599430 14261 3fce09090f7eccd863ff83efc603e78a "pdflatex"
-  "sprawozdanie.out" 1796599430 7866 80675f89f72829261aa787ff85d607a2 "pdflatex"
-  "sprawozdanie.tex" 1796599427 52383 a22f4861e1ee249bfb85307a184d6a6f ""
-  "sprawozdanie.toc" 1796599430 3227 c5b344fc6bbb7bd030e4050ce72c5ac7 "pdflatex"
+  "sprawozdanie.aux" 1796600531 13223 d24d028fa2893d6449e18178e97687fb "pdflatex"
+  "sprawozdanie.out" 1796600531 6767 1635bd607ec0c8af19700632e9af3ae3 "pdflatex"
+  "sprawozdanie.tex" 1796600526 44526 9d088351d912c7ad9fbcbf3b32c4c253 ""
+  "sprawozdanie.toc" 1796600531 2794 48eabc0d8e16365b6129e344aebd0944 "pdflatex"
   (generated)
   "sprawozdanie.aux"
   "sprawozdanie.log"

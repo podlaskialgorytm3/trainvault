@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.22 (TeX Live 2022/dev/Debian) (preloaded format=pdflatex 2026.12.6)  7 DEC 2026 00:23
+This is pdfTeX, Version 3.141592653-2.6-1.40.22 (TeX Live 2022/dev/Debian) (preloaded format=pdflatex 2026.12.6)  7 DEC 2026 00:42
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -925,7 +925,7 @@ been already used, duplicate ignored
 <to be read again> 
                    \relax 
 l.103 \newpage
-               [1] [2]
+               [1]
 LaTeX Font Info:    External font `lmex10' loaded for size
 (Font)              <10.95> on input line 130.
 LaTeX Font Info:    Trying to load font information for T1+lmtt on input line 1
@@ -937,163 +937,149 @@ Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             `lmtt' (encoding: T1).
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
- [3] [4]
-[5] [6]
+ [2] [3] [4]
+[5]
+LaTeX Font Info:    External font `lmex10' loaded for size
+(Font)              <5> on input line 357.
+LaTeX Font Info:    Font shape `T1/lmtt/bx/n' in size <8> not available
+(Font)              Font shape `T1/lmtt/b/n' tried instead on input line 357.
+ [6] [7]
 LaTeX Font Info:    Trying to load font information for TS1+lmr on input line 3
-10.
+89.
  (/usr/share/texmf/tex/latex/lm/ts1lmr.fd
 File: ts1lmr.fd 2009/10/30 v1.6 Font defs for Latin Modern
 )
-Underfull \hbox (badness 1708) in paragraph at lines 313--317
-[]\T1/lmr/m/n/12 (+20) migracja \T1/lmtt/m/n/12 0002_exercise_uses_weight \T1/l
-mr/m/n/12 (+20) roz-sze-rza ta-bel¦ \T1/lmtt/m/n/12 exercise \T1/lmr/m/n/12 (+2
-0) o ko-lumn¦
- []
-
-LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <5> on input line 449.
-LaTeX Font Info:    Font shape `T1/lmtt/bx/n' in size <8> not available
-(Font)              Font shape `T1/lmtt/b/n' tried instead on input line 449.
-[7]
-Overfull \hbox (11.5967pt too wide) in paragraph at lines 486--489
+Overfull \hbox (11.5967pt too wide) in paragraph at lines 394--397
 \T1/lmtt/m/n/12 training(training_date)\T1/lmr/m/n/12 (-20) , \T1/lmtt/m/n/12 e
 xercise(user_id)\T1/lmr/m/n/12 (-20) , \T1/lmtt/m/n/12 training_exercise(traini
 ng_id)
  []
 
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <10> on input line 498.
+(Font)              <10> on input line 401.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <7> on input line 498.
+(Font)              <7> on input line 401.
 
-Overfull \hbox (1.04604pt too wide) in paragraph at lines 528--528
+Overfull \hbox (1.04604pt too wide) in paragraph at lines 431--431
 []|\T1/lmtt/m/n/10 training_exercise|  
  []
 
-[8]
-LaTeX Font Info:    Font shape `T1/lmtt/bx/n' in size <12> not available
-(Font)              Font shape `T1/lmtt/b/n' tried instead on input line 551.
- [9] [10] (/usr/share/texlive/texmf-dist/tex/latex/listings/lstlang1.sty
-File: lstlang1.sty 2020/03/24 1.8d listings language file
-)
-LaTeX Font Info:    Font shape `T1/lmtt/bx/n' in size <10> not available
-(Font)              Font shape `T1/lmtt/b/n' tried instead on input line 666.
-
-[11]
-<screenshots/01-logowanie.png, id=289, 2208.25pt x 1124.2pt>
+[8] [9] [10]
+<screenshots/01-logowanie.png, id=229, 2208.25pt x 1124.2pt>
 File: screenshots/01-logowanie.png Graphic file (type png)
 <use screenshots/01-logowanie.png>
-Package pdftex.def Info: screenshots/01-logowanie.png  used on input line 767.
+Package pdftex.def Info: screenshots/01-logowanie.png  used on input line 627.
 (pdftex.def)             Requested size: 437.86832pt x 222.91478pt.
- [12]
-<screenshots/02-cwiczenia.png, id=298, 2409.0pt x 1244.65pt>
+ [11]
+<screenshots/02-cwiczenia.png, id=236, 2409.0pt x 1244.65pt>
 File: screenshots/02-cwiczenia.png Graphic file (type png)
 <use screenshots/02-cwiczenia.png>
-Package pdftex.def Info: screenshots/02-cwiczenia.png  used on input line 776.
+Package pdftex.def Info: screenshots/02-cwiczenia.png  used on input line 636.
 (pdftex.def)             Requested size: 437.86526pt x 226.23038pt.
- [13 <./screenshots/01-logowanie.png (PNG copy)> <./screenshots/02-cwiczenia.pn
+ [12 <./screenshots/01-logowanie.png (PNG copy)> <./screenshots/02-cwiczenia.pn
 g (PNG copy)>]
-<screenshots/03-nowy-bieg.png, id=306, 2409.0pt x 1766.6pt>
+<screenshots/03-nowy-bieg.png, id=245, 2409.0pt x 1766.6pt>
 File: screenshots/03-nowy-bieg.png Graphic file (type png)
 <use screenshots/03-nowy-bieg.png>
-Package pdftex.def Info: screenshots/03-nowy-bieg.png  used on input line 792.
+Package pdftex.def Info: screenshots/03-nowy-bieg.png  used on input line 652.
 (pdftex.def)             Requested size: 425.07336pt x 311.72046pt.
-<screenshots/04-nowy-silowy.png, id=307, 2409.0pt x 2308.625pt>
+<screenshots/04-nowy-silowy.png, id=246, 2409.0pt x 2308.625pt>
 File: screenshots/04-nowy-silowy.png Graphic file (type png)
 <use screenshots/04-nowy-silowy.png>
-Package pdftex.def Info: screenshots/04-nowy-silowy.png  used on input line 793
+Package pdftex.def Info: screenshots/04-nowy-silowy.png  used on input line 653
 .
 (pdftex.def)             Requested size: 384.41864pt x 368.4012pt.
- [14 <./screenshots/03-nowy-bieg.png (PNG copy)>]
-<screenshots/05-walidacja.png, id=315, 2409.0pt x 1766.6pt>
+ [13 <./screenshots/03-nowy-bieg.png (PNG copy)>]
+<screenshots/05-walidacja.png, id=254, 2409.0pt x 1766.6pt>
 File: screenshots/05-walidacja.png Graphic file (type png)
 <use screenshots/05-walidacja.png>
-Package pdftex.def Info: screenshots/05-walidacja.png  used on input line 801.
+Package pdftex.def Info: screenshots/05-walidacja.png  used on input line 661.
 (pdftex.def)             Requested size: 425.07336pt x 311.72046pt.
-
-[15 <./screenshots/04-nowy-silowy.png (PNG copy)>]
-<screenshots/06-historia.png, id=323, 2569.6pt x 1405.25pt>
+ [14 <./screenshots/04-nowy-silowy.png (PNG copy)>]
+<screenshots/06-historia.png, id=262, 2569.6pt x 1405.25pt>
 File: screenshots/06-historia.png Graphic file (type png)
 <use screenshots/06-historia.png>
-Package pdftex.def Info: screenshots/06-historia.png  used on input line 810.
+Package pdftex.def Info: screenshots/06-historia.png  used on input line 670.
 (pdftex.def)             Requested size: 437.88487pt x 239.46828pt.
-<screenshots/07-filtrowanie.png, id=324, 2569.6pt x 1084.05pt>
+<screenshots/07-filtrowanie.png, id=263, 2569.6pt x 1084.05pt>
 File: screenshots/07-filtrowanie.png Graphic file (type png)
 <use screenshots/07-filtrowanie.png>
-Package pdftex.def Info: screenshots/07-filtrowanie.png  used on input line 811
+Package pdftex.def Info: screenshots/07-filtrowanie.png  used on input line 671
 .
 (pdftex.def)             Requested size: 437.88487pt x 184.73267pt.
- [16 <./screenshots/05-walidacja.png (PNG copy)>]
-<screenshots/08-szczegoly.png, id=332, 2569.6pt x 1806.75pt>
+ [15 <./screenshots/05-walidacja.png (PNG copy)>]
+<screenshots/08-szczegoly.png, id=271, 2569.6pt x 1806.75pt>
 File: screenshots/08-szczegoly.png Graphic file (type png)
 <use screenshots/08-szczegoly.png>
-Package pdftex.def Info: screenshots/08-szczegoly.png  used on input line 817.
+Package pdftex.def Info: screenshots/08-szczegoly.png  used on input line 677.
 (pdftex.def)             Requested size: 437.88487pt x 307.88779pt.
- [17 <./screenshots/06-historia.png (PNG copy)> <./screenshots/07-filtrowanie.p
+ [16 <./screenshots/06-historia.png (PNG copy)> <./screenshots/07-filtrowanie.p
 ng (PNG copy)>]
-<screenshots/09-edycja.png, id=340, 2409.0pt x 2499.3375pt>
+<screenshots/09-edycja.png, id=279, 2409.0pt x 2499.3375pt>
 File: screenshots/09-edycja.png Graphic file (type png)
 <use screenshots/09-edycja.png>
-Package pdftex.def Info: screenshots/09-edycja.png  used on input line 826.
+Package pdftex.def Info: screenshots/09-edycja.png  used on input line 686.
 (pdftex.def)             Requested size: 355.0855pt x 368.4012pt.
-<screenshots/10-usuwanie.png, id=341, 2569.6pt x 1405.25pt>
+<screenshots/10-usuwanie.png, id=280, 2569.6pt x 1405.25pt>
 File: screenshots/10-usuwanie.png Graphic file (type png)
 <use screenshots/10-usuwanie.png>
-Package pdftex.def Info: screenshots/10-usuwanie.png  used on input line 827.
+Package pdftex.def Info: screenshots/10-usuwanie.png  used on input line 687.
 (pdftex.def)             Requested size: 437.88487pt x 239.46828pt.
- [18 <./screenshots/08-szczegoly.png (PNG copy)>] (/usr/share/texlive/texmf-dis
+ [17 <./screenshots/08-szczegoly.png (PNG copy)>] (/usr/share/texlive/texmf-dis
 t/tex/latex/listings/lstlang1.sty
 File: lstlang1.sty 2020/03/24 1.8d listings language file
-) [19 <./screenshots/09-edycja.png (PNG copy)> <./screenshots/10-usuwanie.png (
-PNG copy)>]
-<screenshots/11-baza-tabele.png, id=356, 1770.615pt x 1515.6625pt>
+)
+[18 <./screenshots/09-edycja.png (PNG copy)> <./screenshots/10-usuwanie.png (PN
+G copy)>]
+LaTeX Font Info:    Font shape `T1/lmtt/bx/n' in size <10> not available
+(Font)              Font shape `T1/lmtt/b/n' tried instead on input line 695.
+<screenshots/11-baza-tabele.png, id=296, 1770.615pt x 1515.6625pt>
 File: screenshots/11-baza-tabele.png Graphic file (type png)
 <use screenshots/11-baza-tabele.png>
-Package pdftex.def Info: screenshots/11-baza-tabele.png  used on input line 862
+Package pdftex.def Info: screenshots/11-baza-tabele.png  used on input line 722
 .
 (pdftex.def)             Requested size: 397.26347pt x 340.06114pt.
-<screenshots/12-baza-dane.png, id=357, 1770.615pt x 1889.0575pt>
+<screenshots/12-baza-dane.png, id=297, 1770.615pt x 1889.0575pt>
 File: screenshots/12-baza-dane.png Graphic file (type png)
 <use screenshots/12-baza-dane.png>
-Package pdftex.def Info: screenshots/12-baza-dane.png  used on input line 863.
+Package pdftex.def Info: screenshots/12-baza-dane.png  used on input line 723.
 (pdftex.def)             Requested size: 345.30907pt x 368.40797pt.
-[20] [21 <./screenshots/11-baza-tabele.png (PNG copy)>]
-<screenshots/13-baza-join.png, id=378, 1770.615pt x 1104.125pt>
+ [19] [20 <./screenshots/11-baza-tabele.png (PNG copy)>]
+<screenshots/13-baza-join.png, id=318, 1770.615pt x 1104.125pt>
 File: screenshots/13-baza-join.png Graphic file (type png)
 <use screenshots/13-baza-join.png>
-Package pdftex.def Info: screenshots/13-baza-join.png  used on input line 877.
+Package pdftex.def Info: screenshots/13-baza-join.png  used on input line 737.
 (pdftex.def)             Requested size: 437.87059pt x 273.04855pt.
- [22 <./screenshots/12-baza-dane.png (PNG copy)>]
-<screenshots/14-baza-kaskada.png, id=393, 1770.615pt x 1403.2425pt>
+ [21 <./screenshots/12-baza-dane.png (PNG copy)>]
+<screenshots/14-baza-kaskada.png, id=333, 1770.615pt x 1403.2425pt>
 File: screenshots/14-baza-kaskada.png Graphic file (type png)
 <use screenshots/14-baza-kaskada.png>
-Package pdftex.def Info: screenshots/14-baza-kaskada.png  used on input line 88
+Package pdftex.def Info: screenshots/14-baza-kaskada.png  used on input line 74
 9.
 (pdftex.def)             Requested size: 429.08995pt x 340.06107pt.
- [23 <./screenshots/13-baza-join.png (PNG copy)>]
-<screenshots/15-api-docs.png, id=401, 2489.3pt x 3029.3175pt>
+ [22 <./screenshots/13-baza-join.png (PNG copy)>]
+<screenshots/15-api-docs.png, id=341, 2489.3pt x 3029.3175pt>
 File: screenshots/15-api-docs.png Graphic file (type png)
 <use screenshots/15-api-docs.png>
-Package pdftex.def Info: screenshots/15-api-docs.png  used on input line 899.
+Package pdftex.def Info: screenshots/15-api-docs.png  used on input line 759.
 (pdftex.def)             Requested size: 302.72937pt x 368.40211pt.
-
-[24 <./screenshots/14-baza-kaskada.png (PNG copy)>] [25 <./screenshots/15-api-d
-ocs.png (PNG copy)>] [26] [27] (./sprawozdanie.aux)
+ [23 <./screenshots/14-baza-kaskada.png (PNG copy)>] [24 <./screenshots/15-api-
+docs.png (PNG copy)>] [25] [26] (./sprawozdanie.aux)
 Package rerunfilecheck Info: File `sprawozdanie.out' has not changed.
-(rerunfilecheck)             Checksum: 80675F89F72829261AA787FF85D607A2;7866.
+(rerunfilecheck)             Checksum: 1635BD607EC0C8AF19700632E9AF3AE3;6767.
  ) 
 Here is how much of TeX's memory you used:
- 28462 strings out of 480212
- 519439 string characters out of 5895275
- 1211130 words of memory out of 5000000
- 45567 multiletter control sequences out of 15000+600000
- 565931 words of font info for 187 fonts, out of 8000000 for 9000
+ 28161 strings out of 480212
+ 515546 string characters out of 5895275
+ 1064423 words of memory out of 5000000
+ 45311 multiletter control sequences out of 15000+600000
+ 565437 words of font info for 184 fonts, out of 8000000 for 9000
  34 hyphenation exceptions out of 8191
- 84i,15n,80p,1009b,1431s stack positions out of 5000i,500n,10000p,200000b,80000s
+ 84i,15n,80p,1009b,1497s stack positions out of 5000i,500n,10000p,200000b,80000s
 {/usr/share/texmf/fonts/enc/dvips/lm/lm-mathit.enc}{/usr/share/texmf/fonts/en
-c/dvips/lm/lm-mathsy.enc}{/usr/share/texmf/fonts/enc/dvips/lm/lm-ec.enc}{/usr/s
-hare/texmf/fonts/enc/dvips/lm/lm-rm.enc}{/usr/share/texmf/fonts/enc/dvips/lm/lm
--ts1.enc}</usr/share/texmf/fonts/type1/public/lm/lmbx10.pfb></usr/share/texmf/f
+c/dvips/lm/lm-ts1.enc}{/usr/share/texmf/fonts/enc/dvips/lm/lm-mathsy.enc}{/usr/
+share/texmf/fonts/enc/dvips/lm/lm-ec.enc}{/usr/share/texmf/fonts/enc/dvips/lm/l
+m-rm.enc}</usr/share/texmf/fonts/type1/public/lm/lmbx10.pfb></usr/share/texmf/f
 onts/type1/public/lm/lmbx12.pfb></usr/share/texmf/fonts/type1/public/lm/lmbx8.p
 fb></usr/share/texmf/fonts/type1/public/lm/lmmi10.pfb></usr/share/texmf/fonts/t
 ype1/public/lm/lmmi12.pfb></usr/share/texmf/fonts/type1/public/lm/lmr10.pfb></u
@@ -1103,10 +1089,10 @@ texmf/fonts/type1/public/lm/lmri10.pfb></usr/share/texmf/fonts/type1/public/lm/
 lmri12.pfb></usr/share/texmf/fonts/type1/public/lm/lmsy10.pfb></usr/share/texmf
 /fonts/type1/public/lm/lmtk10.pfb></usr/share/texmf/fonts/type1/public/lm/lmtt1
 0.pfb></usr/share/texmf/fonts/type1/public/lm/lmtt12.pfb>
-Output written on sprawozdanie.pdf (28 pages, 2659098 bytes).
+Output written on sprawozdanie.pdf (27 pages, 2645701 bytes).
 PDF statistics:
- 535 PDF objects out of 1000 (max. 8388607)
- 452 compressed objects within 5 object streams
- 145 named destinations out of 1000 (max. 500000)
- 56656 words of extra memory for PDF output out of 61914 (max. 10000000)
+ 465 PDF objects out of 1000 (max. 8388607)
+ 384 compressed objects within 4 object streams
+ 106 named destinations out of 1000 (max. 500000)
+ 56112 words of extra memory for PDF output out of 61914 (max. 10000000)
 
