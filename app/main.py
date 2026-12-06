@@ -5,5 +5,5 @@ from . import ui as _pages  # noqa: F401  (rejestruje strony)
 from .api import api
 from .db import SECRET_KEY
 
-ui.run_with(api, storage_secret=SECRET_KEY, title="TrainVault")
+ui.run_with(api, storage_secret=SECRET_KEY, title="Dziennik treningów")
 app = api

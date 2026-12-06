@@ -30,7 +30,7 @@ def login_page():
             ui.notify(err_text(e), type="negative")
 
     with ui.card().classes("absolute-center w-96"):
-        ui.label("TrainVault").classes("text-2xl font-bold")
+        ui.label("Dziennik treningów").classes("text-2xl font-bold")
         user = ui.input("Login").classes("w-full")
         pw = ui.input("Hasło", password=True, password_toggle_button=True).classes("w-full")
         pw.on("keydown.enter", do_login)

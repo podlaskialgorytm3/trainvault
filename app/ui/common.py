@@ -12,7 +12,7 @@ def layout(title: str):
         ui.navigate.to("/login")
         return False
     with ui.header().classes("items-center justify-between"):
-        ui.label("TrainVault – dziennik treningów").classes("text-xl font-bold")
+        ui.label("Dziennik treningów").classes("text-xl font-bold")
         with ui.row().classes("items-center"):
             ui.button("Treningi", on_click=lambda: ui.navigate.to("/")).props("flat color=white")
             ui.button("Ćwiczenia", on_click=lambda: ui.navigate.to("/exercises")).props("flat color=white")
